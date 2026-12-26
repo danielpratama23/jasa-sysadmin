@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasa sysadmin Daniel Adhi</title>
+<meta name="description" content="Email masuk spam, server belum aman, Odoo error? Sysadmin dan developer Odoo. Harga tetap, bukti tes di akhir, sebagian besar selesai di hari yang sama.">
+<meta property="og:title" content="Jasa sysadmin dan Odoo — Daniel Adhi Pratama Putra">
+<meta property="og:description" content="Email tidak lagi masuk spam mulai Rp250.000. Pengamanan VPS, instalasi Odoo, VPN kantor, perbaikan bug Odoo. Harga tetap, bukti tes di akhir.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a printed rate card off a server rack. One oversized condensed
+   headline, then everything else sits on a strict ruled grid like a work order. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#0F1722; --muted:#55606E; --line:#C4CCD6; --accent:#2143D6;
+  --pass:#1B8A4B; --warn:#A86500; --fail:#C92A2A; --on-accent:#FFFFFF;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0C1219; --surface:#141D28; --ink:#E8EDF3; --muted:#9AA7B6; --line:#2B3746; --accent:#8AA2FF;
+  --pass:#4CC784; --warn:#F0B44C; --fail:#FF7B7B; --on-accent:#0C1219}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0C1219; --surface:#141D28; --ink:#E8EDF3; --muted:#9AA7B6; --line:#2B3746; --accent:#8AA2FF;
+  --pass:#4CC784; --warn:#F0B44C; --fail:#FF7B7B; --on-accent:#0C1219}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:.8125rem;letter-spacing:.04em}
+html:not([data-lang="en"]) [data-l="en"],html[data-lang="en"] [data-l="id"]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:2px solid var(--ink)}
+.top .who{text-transform:uppercase;font-weight:600}
+.top nav{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1.5px solid var(--ink)}
+.lang button{font:600 .8125rem/1 var(--mono);padding:8px 11px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="wrap">
+  <div class="top">
+    <span class="who mono">Daniel Adhi Pratama Putra</span>
+    <nav>
+      <span class="mono" data-l="id">Indonesia · remote</span><span class="mono" data-l="en">Indonesia · remote</span>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" id="lang-id" aria-pressed="true">ID</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end;padding:44px 0 52px}
+.hero h1{font:900 clamp(3rem,8.4vw,6.4rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.125rem;max-width:34em;margin:22px 0 26px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;font:600 1rem/1 var(--body);padding:15px 20px;background:var(--accent);color:var(--on-accent);text-decoration:none;border:2px solid var(--accent)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.check{background:var(--surface);border:2px solid var(--ink);min-width:0}
+.check .bar{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:2px solid var(--ink);font-weight:600}
+.check .sample{color:var(--muted);font-weight:400}
+.check table{width:100%;border-collapse:collapse}
+.check th,.check td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.check tr:last-child td{border-bottom:0}
+.check th{font:600 .75rem/1.2 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chip{display:inline-block;font:600 .75rem/1 var(--mono);padding:5px 7px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.f{color:var(--fail)}.chip.w{color:var(--warn)}.chip.p{color:var(--pass)}
+.check td.after .chip{animation:land .5s ease-out both}
+.check tr:nth-child(2) td.after .chip{animation-delay:.25s}
+.check tr:nth-child(3) td.after .chip{animation-delay:.5s}
+.check tr:nth-child(4) td.after .chip{animation-delay:.75s}
+.check tr:nth-child(5) td.after .chip{animation-delay:1s}
+@keyframes land{from{transform:translateX(-10px);background:color-mix(in srgb,var(--pass) 25%,transparent)}to{transform:none;background:transparent}}
+.check .rec{display:block;margin-top:5px;color:var(--muted);font:400 .75rem/1.4 var(--mono);overflow-wrap:anywhere}
+.check .foot{padding:10px 14px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:10px}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:32px}}
+</style>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 data-l="id">Email masuk spam. Server belum aman. Odoo error. <em>Saya bereskan.</em></h1>
+      <h1 data-l="en">Email in spam. Server left open. Odoo broken. <em>I fix it.</em></h1>
+      <p class="lead" data-l="id">Sysadmin dan developer Odoo. Pekerjaan kecil dengan lingkup jelas, harga tetap, dan bukti tes di akhir. Sebagian besar selesai di hari yang sama.</p>
+      <p class="lead" data-l="en">Sysadmin and Odoo developer. Small, clearly scoped jobs at a fixed price, with test proof at the end. Most are done the same day.</p>
+      <div class="cta">
+        <a class="btn" data-l="id" href="https://wa.me/6285691563662?text=Halo%20Daniel%2C%20saya%20butuh%20bantuan%20untuk%20" rel="noopener">Chat WhatsApp</a>
+        <a class="btn" data-l="en" href="https://wa.me/6285691563662?text=Hi%20Daniel%2C%20I%20need%20help%20with%20" rel="noopener">Message on WhatsApp</a>
+        <a class="btn ghost" data-l="id" href="#tarif">Lihat tarif</a>
+        <a class="btn ghost" data-l="en" href="#tarif">See the rates</a>
+      </div>
+    </div>
+    <div class="check" aria-label="Contoh hasil cek email">
+      <div class="bar mono"><span>$ cek tokoanda.co.id</span><span class="sample" data-l="id">contoh</span><span class="sample" data-l="en">sample</span></div>
+      <table>
+        <tr><th></th><th data-l="id">Sebelum</th><th data-l="en">Before</th><th data-l="id">Sesudah</th><th data-l="en">After</th></tr>
+        <tr><td class="mono">SPF</td><td><span class="chip f">FAIL</span><span class="rec" data-l="id">2 record sekaligus</span><span class="rec" data-l="en">2 records at once</span></td><td class="after"><span class="chip p">PASS</span><span class="rec">v=spf1 mx include:_spf.google.com ~all</span></td></tr>
+        <tr><td class="mono">DKIM</td><td><span class="chip w">1024-bit</span></td><td class="after"><span class="chip p">PASS</span><span class="rec">2048-bit, selector s2</span></td></tr>
+        <tr><td class="mono">DMARC</td><td><span class="chip f">FAIL</span><span class="rec" data-l="id">tidak ada</span><span class="rec" data-l="en">missing</span></td><td class="after"><span class="chip p">PASS</span><span class="rec">p=quarantine; rua=…</span></td></tr>
+        <tr><td class="mono">MX</td><td><span class="chip p">PASS</span></td><td class="after"><span class="chip p">PASS</span></td></tr>
+      </table>
+      <div class="foot mono"><span data-l="id">Skor</span><span data-l="en">Score</span><span>25 → 100</span></div>
+    </div>
+  </section>
+
+<style>
+.sec{padding:44px 0;border-top:2px solid var(--ink)}
+.sec h2{font:900 clamp(2rem,4.6vw,3.2rem)/.95 var(--display);text-transform:uppercase;margin:0 0 6px}
+.sec .sub{color:var(--muted);max-width:40em;margin:0 0 26px}
+.rates{border-top:1px solid var(--line)}
+.rate{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,3.4fr) minmax(0,1.3fr) max-content;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rate h3{font:600 1.125rem/1.3 var(--body);margin:0}
+.rate p{margin:0;color:var(--muted)}
+.rate .time{color:var(--muted)}
+.rate .price{font:600 1.25rem/1.2 var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate .price small{display:block;font:400 .75rem/1.4 var(--mono);color:var(--muted)}
+@media (max-width:860px){.rate{grid-template-columns:minmax(0,1fr) auto}.rate p{grid-column:1/-1;order:3}.rate .time{order:4;grid-column:1/-1}}
+</style>
+  <section class="sec" id="tarif">
+    <h2 data-l="id">Tarif</h2><h2 data-l="en">Rates</h2>
+    <p class="sub" data-l="id">Harga tetap per pekerjaan. Kalau kebutuhan Anda di luar daftar ini, kirim detailnya dan saya beri angka sebelum mulai.</p>
+    <p class="sub" data-l="en">Fixed price per job. If what you need is not on this list, send the details and I give you a number before starting.</p>
+    <div class="rates">
+      <div class="rate">
+        <h3 data-l="id">Email tidak lagi masuk spam</h3><h3 data-l="en">Email out of the spam folder</h3>
+        <p data-l="id">Setup SPF, DKIM, DMARC, cek blacklist, lalu tes kirim ke Gmail dan Outlook. Anda terima record DNS yang dipasang dan hasil tesnya.</p>
+        <p data-l="en">SPF, DKIM and DMARC setup, blacklist check, then send tests to Gmail and Outlook. You get the DNS records installed and the test results.</p>
+        <span class="time mono" data-l="id">hari yang sama</span><span class="time mono" data-l="en">same day</span>
+        <span class="price" data-l="id">Rp250.000<small>per domain</small></span><span class="price" data-l="en">$15<small>per domain</small></span>
+      </div>
+      <div class="rate">
+        <h3 data-l="id">Pengamanan VPS</h3><h3 data-l="en">VPS hardening</h3>
+        <p data-l="id">SSH hanya dengan key, firewall, fail2ban, update otomatis, user non-root. Ubuntu atau Debian. Konfigurasi lama dibackup dulu.</p>
+        <p data-l="en">Key-only SSH, firewall, fail2ban, automatic updates, non-root user. Ubuntu or Debian. Your old config is backed up first.</p>
+        <span class="time mono" data-l="id">hari yang sama</span><span class="time mono" data-l="en">same day</span>
+        <span class="price" data-l="id">Rp350.000<small>per server</small></span><span class="price" data-l="en">$20<small>per server</small></span>
+      </div>
+      <div class="rate">
+        <h3 data-l="id">Instalasi Odoo Community</h3><h3 data-l="en">Odoo Community install</h3>
+        <p data-l="id">Odoo di VPS Anda dengan Nginx, SSL, dan backup PostgreSQL otomatis setiap hari. Termasuk panduan singkat restore.</p>
+        <p data-l="en">Odoo on your VPS with Nginx, SSL and a daily automatic PostgreSQL backup. Includes a short restore guide.</p>
+        <span class="time mono" data-l="id">1–2 hari</span><span class="time mono" data-l="en">1–2 days</span>
+        <span class="price" data-l="id">Rp500.000<small>per server</small></span><span class="price" data-l="en">$30<small>per server</small></span>
+      </div>
+      <div class="rate">
+        <h3 data-l="id">VPN kantor (WireGuard)</h3><h3 data-l="en">Office VPN (WireGuard)</h3>
+        <p data-l="id">Server WireGuard dan sampai 5 perangkat, lengkap dengan file konfigurasi dan QR untuk ponsel.</p>
+        <p data-l="en">WireGuard server and up to 5 devices, with config files and QR codes for phones.</p>
+        <span class="time mono" data-l="id">hari yang sama</span><span class="time mono" data-l="en">same day</span>
+        <span class="price" data-l="id">Rp300.000<small>sampai 5 perangkat</small></span><span class="price" data-l="en">$20<small>up to 5 devices</small></span>
+      </div>
+      <div class="rate">
+        <h3 data-l="id">Perbaikan bug dan modul kecil Odoo</h3><h3 data-l="en">Odoo bug fix and small modules</h3>
+        <p data-l="id">Error di modul custom, laporan yang salah hitung, field atau view tambahan. Odoo 17 dan 18.</p>
+        <p data-l="en">Errors in custom modules, reports that miscalculate, extra fields or views. Odoo 17 and 18.</p>
+        <span class="time mono" data-l="id">tergantung lingkup</span><span class="time mono" data-l="en">depends on scope</span>
+        <span class="price" data-l="id">mulai Rp300.000<small>per perbaikan</small></span><span class="price" data-l="en">from $25<small>per fix</small></span>
+      </div>
+    </div>
+  </section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:var(--surface)}
+.step{padding:22px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font:900 3rem/1 var(--display);color:var(--accent)}
+.step h3{font:600 1.0625rem/1.3 var(--body);margin:10px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:34px}
+.rules h3{font:600 1.0625rem/1.3 var(--body);margin:0 0 6px}
+.rules p{margin:0;color:var(--muted);max-width:34em}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="sec">
+    <h2 data-l="id">Cara kerja</h2><h2 data-l="en">How it works</h2>
+    <p class="sub" data-l="id">Tiga langkah, semuanya tercatat di chat.</p>
+    <p class="sub" data-l="en">Three steps, all of it on record in the chat.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div>
+        <h3 data-l="id">Kirim masalahnya</h3><h3 data-l="en">Send the problem</h3>
+        <p data-l="id">Domain, pesan error, atau screenshot. Saya cek dulu dan konfirmasi lingkup serta harganya.</p>
+        <p data-l="en">A domain, an error message or a screenshot. I look first, then confirm scope and price.</p></div>
+      <div class="step"><div class="n">2</div>
+        <h3 data-l="id">DP 50%, saya kerjakan</h3><h3 data-l="en">50% up front, I do the work</h3>
+        <p data-l="id">Anda beri akses sementara. Konfigurasi dibackup sebelum diubah dan setiap perubahan dicatat.</p>
+        <p data-l="en">You give temporary access. Config is backed up before any change and every change is logged.</p></div>
+      <div class="step"><div class="n">3</div>
+        <h3 data-l="id">Bukti tes, lalu pelunasan</h3><h3 data-l="en">Test proof, then the balance</h3>
+        <p data-l="id">Anda terima hasil tes dan catatan perubahan. Sisa pembayaran setelah itu, lalu akses saya dicabut.</p>
+        <p data-l="en">You get the test results and the change log. The balance is due after that, and my access is removed.</p></div>
+    </div>
+    <div class="rules">
+      <div><h3 data-l="id">Siapa yang mengerjakan</h3><h3 data-l="en">Who does the work</h3>
+        <p data-l="id">Saya sendiri. Sehari-hari saya mengelola mail server, server Linux, database staging, VPN, dan Odoo untuk perusahaan, dan mengembangkan modul Odoo.</p>
+        <p data-l="en">Me. My day job is running mail servers, Linux servers, staging databases, VPNs and Odoo for a company, and developing Odoo modules.</p></div>
+      <div><h3 data-l="id">Soal akses ke server Anda</h3><h3 data-l="en">About access to your server</h3>
+        <p data-l="id">Cukup user sudo sementara atau akses panel DNS. Saya tidak menyimpan password, dan Anda bisa mencabut akses kapan saja.</p>
+        <p data-l="en">A temporary sudo user or DNS panel access is enough. I keep no passwords, and you can remove access at any time.</p></div>
+    </div>
+  </section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:start}
+.contact h2{margin-bottom:14px}
+.ways{border-top:1px solid var(--line)}
+.ways a,.ways div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.ways a:hover .v{color:var(--accent)}
+.ways .k{color:var(--muted)}
+.ways .v{font:600 1rem/1.4 var(--mono);overflow-wrap:anywhere}
+footer{padding:22px 0 40px;color:var(--muted)}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="sec" id="kontak">
+    <div class="contact">
+      <div>
+        <h2 data-l="id">Ceritakan masalahnya</h2><h2 data-l="en">Tell me what is broken</h2>
+        <p class="sub" data-l="id">Saya balas dengan lingkup, harga, dan perkiraan waktu sebelum Anda membayar apa pun.</p>
+        <p class="sub" data-l="en">I reply with scope, price and a time estimate before you pay anything.</p>
+        <div class="cta">
+          <a class="btn" data-l="id" href="https://wa.me/6285691563662?text=Halo%20Daniel%2C%20saya%20butuh%20bantuan%20untuk%20" rel="noopener">Chat WhatsApp</a>
+          <a class="btn" data-l="en" href="https://wa.me/6285691563662?text=Hi%20Daniel%2C%20I%20need%20help%20with%20" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ways">
+        <a href="https://wa.me/6285691563662" rel="noopener"><span class="k mono">WhatsApp</span><span class="v">+62 856-9156-3662</span></a>
+        <a href="mailto:daniel.forworkonly@gmail.com"><span class="k mono">Email</span><span class="v">daniel.forworkonly@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/daniel-adhi-pratama-putra/" rel="noopener"><span class="k mono">LinkedIn</span><span class="v">daniel-adhi-pratama-putra</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap mono">© 2026 Daniel Adhi Pratama Putra · Indonesia</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = { id: document.getElementById('lang-id'), en: document.getElementById('lang-en') };
+  function show(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    buttons.id.setAttribute('aria-pressed', String(lang === 'id'));
+    buttons.en.setAttribute('aria-pressed', String(lang === 'en'));
+  }
+  function fromHash() { return location.hash === '#en' ? 'en' : location.hash === '#id' ? 'id' : null; }
+  function pick(lang) {
+    show(lang);
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    try { history.replaceState(null, '', '#' + lang); } catch (e) { location.hash = lang; }
+  }
+  buttons.id.addEventListener('click', function () { pick('id'); });
+  buttons.en.addEventListener('click', function () { pick('en'); });
+  addEventListener('hashchange', function () { var l = fromHash(); if (l) show(l); });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  show(fromHash() || (saved === 'en' || saved === 'id' ? saved : 'id'));
+})();
+</script>
+</body>
+</html>
