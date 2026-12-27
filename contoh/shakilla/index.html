@@ -1,94 +1,118 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4a0d20">
 <title>Shakilla Homestay, Pogung Baru, Yogyakarta</title>
 <meta name="description" content="Contoh tampilan halaman Shakilla Homestay di Pogung Baru, Sleman.">
 <link rel="preconnect" href="https://images.pexels.com"><link rel="preconnect" href="https://videos.pexels.com">
 <style>
-@font-face{font-family:F;font-weight:100 900;font-display:swap;src:url(fonts/franklin.woff2) format("woff2")}
+@font-face{font-family:A;font-weight:100 900;font-stretch:50% 150%;font-display:swap;src:url(fonts/anybody.woff2) format("woff2")}
+@font-face{font-family:I;font-weight:400 700;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
+:root{--wine:#4a0d20;--pink:#ffb5cd;--butter:#ffdf6b;--ink:#25060f;--e:cubic-bezier(.75,0,.15,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 17px/1.6 F,Arial,sans-serif;color:#1c1c1a;background:#fff;overflow-x:clip}
-a{color:inherit}img{display:block;width:100%;object-fit:cover;background:#e4e2dd}
-:focus-visible{outline:2px solid #1c1c1a;outline-offset:3px}
-.w{max-width:1180px;margin:0 auto;padding:0 20px}
-.note{font-size:13.5px;line-height:1.45;padding:9px 20px;background:#1c1c1a;color:#e9e7e1}
-.pin{height:230vh;position:relative}
-.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.vid{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);overflow:hidden;background:#26241f;z-index:1}
-.vid video{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
-.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.12) 40%,rgba(0,0,0,.6))}
-.top{position:absolute;z-index:3;left:0;right:0;top:0;color:#fff;display:flex;justify-content:space-between;padding:20px;font-weight:500}
-.top a{text-decoration:none}
-.intro{position:absolute;z-index:3;left:0;right:0;bottom:0;color:#fff;padding:0 20px 104px}
-h1{font-weight:500;font-size:clamp(36px,5.4vw,68px);line-height:1.08;letter-spacing:-.02em}
-.intro p{font-size:18px;margin-top:8px}
-.say{position:absolute;z-index:0;left:20px;right:20px;top:5vh;opacity:0}
-h2{font-weight:500;font-size:clamp(27px,3.2vw,40px);line-height:1.18;letter-spacing:-.015em}
-.say p{margin-top:8px;color:#55534d;max-width:27em}
-.chat{position:absolute;inset:0;background:#efeae2;color:#111;font-size:13px;line-height:1.4;transform:translateY(101%);display:flex;flex-direction:column;gap:7px;padding:0 10px 12px}
-.chat .h{margin:0 -10px 6px;background:#fff;padding:34px 14px 10px;font-weight:600;font-size:14px}
-.chat div:not(.h){max-width:84%;padding:7px 9px;border-radius:8px;background:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
-.chat .me{align-self:flex-end;background:#d9fdd3!important}
-.chat .on{opacity:1!important;transform:none!important}
-.chat img{height:104px;border-radius:5px;margin-bottom:5px}
-.ask{padding:56px 0 64px}
-form{display:grid;gap:12px;margin-top:22px}
-label{font-size:14.5px;color:#55534d;display:grid;gap:4px}
-input,select{font:400 17px F,Arial,sans-serif;color:#1c1c1a;height:50px;padding:0 12px;border:1px solid #a5a29a;border-radius:4px;background:#fff;width:100%}
-button{font:600 17px F,Arial,sans-serif;height:50px;padding:0 24px;border:0;border-radius:4px;background:#176b45;color:#fff;cursor:pointer}
-button:hover{background:#10553a}
-.rooms{padding:0 0 72px}
-.rm{display:grid;gap:14px;margin-top:40px}
-.rm img{aspect-ratio:4/5}.rm h3{font-weight:500;font-size:23px}.rm p{color:#55534d}
-.rm .pr{color:#1c1c1a;margin-top:8px}
-.info{border-top:1px solid #d2cfc7;padding:56px 0 72px}
-.info .g{display:grid;gap:44px}.info p,.info address{font-style:normal;margin-top:12px;max-width:34em}
-iframe{border:0;width:100%;height:340px;margin-top:20px;background:#e4e2dd}
-footer{border-top:1px solid #d2cfc7;padding:22px 0 40px;font-size:14px;color:#55534d}
+body{font:500 17px/1.5 I,Arial,sans-serif;color:var(--ink);background:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,video{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 18px/1 I,Arial,sans-serif;text-decoration:none;background:var(--butter);color:var(--ink);padding:20px 28px;border-radius:99px}
+.btn:hover{background:#fff}
+.note{font-size:13px;line-height:1.4;padding:8px 18px;background:var(--ink);color:#f6dbe4}
+.hero{position:relative;height:calc(100svh - 34px);min-height:660px;color:var(--pink);overflow:hidden}
+nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 20px;font-weight:600;z-index:6}nav a{text-decoration:none}
+h1{position:absolute;left:20px;right:20px;top:52px;height:36vw;z-index:1}
+h1 span{position:absolute;left:0;top:0;display:flex;white-space:nowrap;transform-origin:0 0;font:900 46vw/.78 A,Impact,sans-serif;text-transform:uppercase}
+h1 i{font-style:normal;display:block}
+.fr{position:absolute;z-index:2;left:50%;width:84vw;height:47svh;top:calc(52px + 30vw);transform:translateX(-50%);transition:clip-path 1.15s var(--e)}
+.fr>*{position:absolute;inset:0;opacity:0;transform:scale(1.14);transition:opacity .7s .25s,transform 1.5s var(--e)}.fr>.on{opacity:1;transform:none}
+.copy{position:absolute;z-index:4;left:20px;right:20px;bottom:26px}
+.copy p{font-size:19px;line-height:1.35;margin-bottom:16px;color:#fff;max-width:11em}
+.ph{position:absolute;z-index:5;right:20px;bottom:34px;width:158px;height:326px;--k:.62}
+.ph .in{position:absolute;left:0;top:0;width:254px;height:526px;transform:scale(var(--k));transform-origin:0 0;border-radius:44px;background:#120308;padding:9px;box-shadow:0 26px 60px rgba(20,2,8,.5)}
+.sc{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:var(--ink)}
+.sc>*{position:absolute;transition:all .95s var(--e)}
+.pic{left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.t{left:18px;right:18px;opacity:0;z-index:3}
+.s0 .t0,.s1 .t1,.s2 .t2{opacity:1;transition-delay:.35s}
+.t0{bottom:86px;color:#fff;font:800 38px/.95 A;font-stretch:70%;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.t1.hd,.t2.hd{top:44px;font-weight:700;font-size:17px}
+.bb{z-index:4;left:16px;right:16px;bottom:20px;height:52px;border-radius:26px;background:var(--butter);overflow:hidden}
+.bb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14.5px;line-height:1.3;padding:0 14px;opacity:0;transition:opacity .35s}
+.s0 .b0,.s1 .b1,.s2 .b2{opacity:1;transition-delay:.45s}
+.s1 .pic{left:66px;top:84px;width:152px;height:148px;border-radius:22px 22px 6px 22px}
+.s1 .bb{left:66px;right:18px;bottom:210px;height:58px;border-radius:22px 6px 22px 22px;background:var(--pink)}.s1 .bb b{font-weight:500;justify-content:flex-start}
+.an{top:314px;right:78px;background:#f1edee;border-radius:6px 22px 22px 22px;padding:11px 14px;font-size:14px;line-height:1.35}
+.s2 .pic{left:16px;top:84px;width:96px;height:96px;border-radius:50%}
+.rw{height:96px;display:flex;gap:14px;align-items:center;font-weight:600;font-size:15px;line-height:1.3}.rw img{width:96px;height:96px;flex:none;border-radius:50%}
+.s2 .bb{background:var(--wine);color:#fff}
+.pz{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:auto;top:18px;background:none;border:0;color:inherit;font:600 14px I;padding:4px 10px;cursor:pointer}
+
+h2{font:900 clamp(56px,17vw,190px)/.84 A,Impact,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+.rm{position:sticky;top:0;min-height:100svh;padding:34px 20px 40px;display:grid;grid-template-rows:auto 1fr auto;gap:22px;border-radius:34px 34px 0 0;overflow:hidden}
+.rm .im{min-height:46svh;position:relative;transition:clip-path 1.3s var(--e)}.rm .im img{position:absolute;inset:0;transform:scale(1.16);transition:transform 1.8s var(--e)}.rm.go .im img{transform:none}
+.rm .d{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:19px;line-height:1.35}.rm .d b{white-space:nowrap;font-size:22px}
+.p1{background:var(--pink)}.p2{background:var(--butter)}.p3{background:#fff}
+.ask{position:relative;background:var(--wine);color:var(--pink);padding:90px 20px 96px}
+form{font:800 clamp(34px,6.6vw,92px)/1.18 A,Impact,sans-serif;font-stretch:72%;max-width:15em}
+form label{display:inline-block}
+form input,form select{font:inherit;font-stretch:inherit;color:var(--ink);background:var(--butter);border:0;border-radius:.3em;padding:0 .25em;height:1.12em;vertical-align:baseline;max-width:88vw;appearance:none;-webkit-appearance:none;cursor:pointer}
+form input{width:6em;font-size:.86em}form select{width:1.6em;text-align:center}form .btn{display:block;margin-top:36px;font-stretch:normal}
+.loc{position:relative;margin:0 10px 10px;border-radius:34px;overflow:hidden;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding:28px 22px}
+.loc video{position:absolute;inset:0;z-index:-1}.loc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,rgba(37,6,15,.86))}
+.loc{isolation:isolate}address{font-style:normal;font-size:19px;max-width:24em;margin:18px 0 22px}
+footer{color:#e9b9c7;font-size:13.5px;padding:16px 22px 26px}
 @media(min-width:860px){
- .top{padding:26px 40px}.intro{padding:0 40px 76px;display:flex;justify-content:space-between;align-items:flex-end}.intro p{font-size:20px;text-align:right}
- .say{left:max(40px,calc(50vw - 550px));right:auto;top:50%;transform:translateY(-50%);width:350px}
- form{grid-template-columns:1fr 1fr 1fr auto;align-items:end}
- .rm{grid-template-columns:7fr 4fr;gap:36px;align-items:end;margin-top:56px}.rm img{aspect-ratio:7/6}
- .rm.b{grid-template-columns:4fr 5fr;}.rm.b img{order:2;aspect-ratio:4/5}.rm.b>div{text-align:right}
- .info .g{grid-template-columns:4fr 7fr}iframe{margin-top:0;height:420px}}
+ .hero{min-height:620px}nav{padding:22px 34px}h1{left:34px;right:34px;top:62px;height:20vw}h1 span{font-size:27vw}
+ .fr{width:min(50vw,86svh);height:min(66svh,48vw);top:auto;bottom:-3svh;left:46%}
+ .copy{left:34px;right:auto;bottom:40px}.copy p{font-size:24px;max-width:9em}
+ .ph{--k:min(1.02,calc(70svh / 526px));right:7vw;bottom:auto;top:calc(100svh - 34px - min(74svh,560px));width:254px;height:526px}
+ .rm{grid-template-columns:1fr 1.15fr;grid-template-rows:1fr auto;padding:44px 48px;gap:20px 40px;border-radius:44px 44px 0 0}.rm .im{grid-column:2;grid-row:1/3;min-height:0}.rm .d{display:block}.rm .d b{display:block;margin-top:10px}.rm .d{font-size:23px;max-width:16em}
+ .ask{padding:130px 48px 140px}.loc{margin:0 16px 16px;padding:44px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style></head><body>
-<p class="note">Contoh tampilan. Foto kamar dan video adalah stok, bukan Shakilla Homestay. Diganti dengan foto, harga, dan fasilitas asli dari pemilik.</p>
-<div class="pin" id="pin"><div class="stick">
- <div class="say" id="say"><h2>Pesan langsung ke pemilik</h2><p>Kirim tanggal dan jumlah tamu lewat WhatsApp. Tidak perlu aplikasi atau daftar akun.</p></div>
- <div class="vid" id="vid"><video id="v" muted loop autoplay playsinline aria-hidden="true"></video><div class="shade" id="shade"></div>
-  <div class="chat" id="chat" aria-hidden="true"><div class="h">Shakilla Homestay</div>
-   <div class="me"><img src="https://images.pexels.com/photos/41243079/pexels-photo-41243079.jpeg?auto=compress&cs=tinysrgb&w=500" alt="">Halo, kamar yang ini kosong tanggal 3 sampai 5?</div>
-   <div>Halo kak. Untuk berapa orang?</div><div class="me">Berdua</div><div>Baik, saya cek dulu ya</div></div></div>
- <div class="top" id="top"><span>Yogyakarta</span><a href="tel:+628995168584">0899-5168-584</a></div>
- <div class="intro" id="intro"><h1>Shakilla Homestay</h1><p>Pogung Baru, Sleman<br>4,9 dari 136 ulasan Google</p></div>
-</div></div>
-
-<section class="ask"><div class="w"><h2>Tanya kamar kosong</h2>
-<form id="f"><label>Masuk<input type="date" name="a" required></label><label>Keluar<input type="date" name="b" required></label><label>Tamu<select name="c"><option>1 orang</option><option selected>2 orang</option><option>3 orang</option><option>4 orang</option><option>Lebih dari 4</option></select></label><button>Kirim lewat WhatsApp</button></form></div></section>
-
-<section class="rooms"><div class="w"><h2>Kamar</h2>
-<article class="rm"><img loading="lazy" src="https://images.pexels.com/photos/41243079/pexels-photo-41243079.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Contoh foto: kamar dengan pintu lengkung ke balkon"><div><h3>Kamar balkon</h3><p>Kasur besar untuk dua orang. Pintu ke balkon.</p><p class="pr">Rp … per malam</p></div></article>
-<article class="rm b"><img loading="lazy" src="https://images.pexels.com/photos/1103808/pexels-photo-1103808.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Contoh foto: kasur di dekat jendela menghadap taman"><div><h3>Kamar taman</h3><p>Kasur di sisi jendela, menghadap taman.</p><p class="pr">Rp … per malam</p></div></article>
-<article class="rm"><img loading="lazy" src="https://images.pexels.com/photos/41243070/pexels-photo-41243070.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Contoh foto: kamar sederhana dengan satu kasur"><div><h3>Kamar satu orang</h3><p>Paling hemat, cocok untuk menginap semalam dua malam.</p><p class="pr">Rp … per malam</p></div></article>
-</div></section>
-
-<section class="info"><div class="w g"><div><h2>Alamat</h2><address>Jl. Pogung Baru No. D-26, Pogung Kidul, Sinduadi, Mlati, Sleman, DI Yogyakarta 55284</address><p><a href="https://www.google.com/maps/search/?api=1&query=Shakilla+Homestay&query_place_id=ChIJ8VCD5oZZei4RXTLMGWenEIw">Petunjuk arah</a></p><h2 style="margin-top:40px">Fasilitas</h2><p>Diisi pemilik. Misalnya WiFi, AC, air panas, parkir, jam masuk dan jam keluar.</p></div>
-<iframe loading="lazy" title="Peta Shakilla Homestay" src="https://www.google.com/maps?q=Shakilla+Homestay+Pogung+Baru+Sleman&z=15&output=embed"></iframe></div></section>
-<footer><div class="w">Contoh tampilan, belum menjadi situs resmi Shakilla Homestay. Dibuat oleh Daniel Adhi Pratama Putra. Video: wd toro, Pexels.</div></footer>
+<p class="note">Contoh tampilan. Foto dan video stok, bukan Shakilla Homestay. Nanti diganti yang asli.</p>
+<header class="hero" id="hero">
+ <nav><span>Jogja</span><button class="pz" id="pz" type="button">Jeda</button><a href="tel:+628995168584">0899-5168-584</a></nav>
+ <h1 aria-label="Shakilla Homestay"><span id="wd" aria-hidden="true"></span></h1>
+ <div class="fr" id="fr" aria-hidden="true">
+  <video class="on" muted loop playsinline autoplay data-w="31976840/13625914_1920_1080_30fps" data-m="31976840/13625913_1280_720_30fps" style="object-position:58% 50%"></video>
+  <img src="https://images.pexels.com/photos/41243079/pexels-photo-41243079.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="">
+  <video muted loop playsinline data-w="41333162/17717167_1280_720_24fps" data-m="41333162/17717166_960_540_24fps"></video></div>
+ <div class="copy"><p>Homestay di Pogung Baru. 4,9 dari 136 ulasan Google.</p><a class="btn" href="#tanya">Tanya kamar</a></div>
+ <div class="ph" aria-hidden="true"><div class="in"><div class="sc s0" id="sc">
+  <div class="pic"><img src="https://images.pexels.com/photos/41243079/pexels-photo-41243079.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div>
+  <div class="t t0">Kamar balkon</div><div class="t t1 hd">Shakilla Homestay</div><div class="t t1 an" style="left:18px">Halo kak! Untuk berapa orang?</div>
+  <div class="t t2 hd">Semua kamar</div><div class="t t2 rw" style="top:84px;left:128px;right:8px">Kamar balkon</div>
+  <div class="t t2 rw" style="top:194px;left:16px"><img src="https://images.pexels.com/photos/1103808/pexels-photo-1103808.jpeg?auto=compress&cs=tinysrgb&w=240" alt="">Kamar taman</div>
+  <div class="t t2 rw" style="top:304px;left:16px"><img src="https://images.pexels.com/photos/41243070/pexels-photo-41243070.jpeg?auto=compress&cs=tinysrgb&w=240" alt="">Kamar satu orang</div>
+  <div class="bb"><b class="b0">Tanya kamar ini</b><b class="b1">Kamar ini kosong akhir pekan?</b><b class="b2">Pilih tanggal</b></div>
+ </div></div></div>
+</header>
+<main>
+<section class="rm p1" data-f="arch"><h2>Kamar balkon</h2><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/41243079/pexels-photo-41243079.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Contoh foto kamar dengan pintu lengkung ke balkon"></div><div class="d"><span>Kasur besar untuk dua orang, pintu langsung ke balkon.</span><b>Rp … / malam</b></div></section>
+<section class="rm p2" data-f="flower"><h2>Kamar taman</h2><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/1103808/pexels-photo-1103808.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Contoh foto kasur di samping jendela taman" style="object-position:50% 70%"></div><div class="d"><span>Bangun tidur, buka tirai, langsung lihat taman.</span><b>Rp … / malam</b></div></section>
+<section class="rm p3" data-f="pill"><h2>Kamar satu orang</h2><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/41243070/pexels-photo-41243070.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Contoh foto kamar dengan satu kasur" style="object-position:50% 85%"></div><div class="d"><span>Untuk yang ke Jogja sendirian.</span><b>Rp … / malam</b></div></section>
+<section class="ask" id="tanya"><form id="f">Halo Shakilla, saya mau menginap dari <label><input type="date" name="a" required aria-label="Tanggal masuk"></label> sampai <label><input type="date" name="b" required aria-label="Tanggal keluar"></label> untuk <label><select name="c" aria-label="Jumlah tamu"><option>1<option selected>2<option>3<option>4<option>5<option>6</select></label> orang.<button class="btn">Kirim ke WhatsApp</button></form></section>
+<section class="loc"><video muted loop playsinline id="lv" data-w="31976840/13625914_1920_1080_30fps" data-m="31976840/13625913_1280_720_30fps" style="object-position:58% 50%" aria-hidden="true"></video><h2>Pogung Baru</h2><address>Jl. Pogung Baru No. D-26, Pogung Kidul, Sinduadi, Mlati, Sleman, DI Yogyakarta 55284</address><div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Shakilla+Homestay&query_place_id=ChIJ8VCD5oZZei4RXTLMGWenEIw">Petunjuk arah</a></div></section>
+</main>
+<footer>Contoh tampilan, belum menjadi situs resmi Shakilla Homestay. Dibuat oleh Daniel Adhi Pratama Putra. Video: wd toro dan lainnya, Pexels.</footer>
 <script>
-const $=i=>document.getElementById(i),v=$('v'),vid=$('vid'),pin=$('pin');
-v.src='https://videos.pexels.com/video-files/31976840/'+(innerWidth>900?'13625914_1920_1080':'13625913_1280_720')+'_30fps.mp4';
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}
-const c=x=>Math.min(1,Math.max(0,x)),E=x=>x*x*(3-2*x),msgs=[...$('chat').querySelectorAll('div:not(.h)')];let q=0;
-// video layar penuh mengecil menjadi layar HP mengikuti scroll
-function draw(){q=0;const W=innerWidth,H=vid.parentNode.clientHeight,big=W>=860,p=c((scrollY-pin.offsetTop)/(pin.offsetHeight-H)),e=E(c(p/.55)),ph=Math.min(big?H*.8:H*.66,620),pw=ph*.485,L=(a,b)=>a+(b-a)*e;
- vid.style.width=L(W,pw)+'px';vid.style.height=L(H,ph)+'px';vid.style.borderRadius=34*e+'px';vid.style.boxShadow=`0 0 0 ${9*e}px #161615`;
- vid.style.left=L(W/2,big?W*.68:W/2)+'px';vid.style.top=L(H/2,big?H/2:H-ph/2-26)+'px';
- $('intro').style.opacity=$('top').style.opacity=1-c(p/.2);$('intro').style.visibility=$('top').style.visibility=p>.2?'hidden':'';$('shade').style.opacity=1-e;
- $('say').style.opacity=c((p-.42)/.14);$('chat').style.transform=`translateY(${101*(1-E(c((p-.52)/.16)))}%)`;msgs.forEach((m,i)=>m.classList.toggle('on',p>.68+i*.06))}
-const ask=()=>q||(q=requestAnimationFrame(draw));addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
-const f=$('f'),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);f.a.min=iso(new Date());f.a.onchange=()=>{const d=new Date(f.a.value);d.setDate(d.getDate()+1);f.b.min=iso(d);if(!f.b.value||f.b.value<f.b.min)f.b.value=f.b.min};
-f.onsubmit=e=>{e.preventDefault();const t=x=>new Date(x+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});open('https://wa.me/628995168584?text='+encodeURIComponent(`Halo Shakilla Homestay, apakah ada kamar kosong?\nMasuk: ${t(f.a.value)}\nKeluar: ${t(f.b.value)}\nTamu: ${f.c.value}`),'_blank')};
+const $=i=>document.getElementById(i),big=innerWidth>=860,vs=[...document.querySelectorAll('video')];
+vs.forEach(v=>{v.src='https://videos.pexels.com/video-files/'+(big?v.dataset.w:v.dataset.m)+'.mp4'});
+// bentuk bingkai: jumlah titik sama supaya clip-path bisa morph
+const N=144,mk=f=>'polygon('+[...Array(N)].map((_,i)=>{const[x,y]=f(i/N*Math.PI*2-Math.PI/2);return x.toFixed(2)+'% '+y.toFixed(2)+'%'}).join()+')';
+const sup=(a,n)=>{const c=Math.cos(a),s=Math.sin(a);return[50+50*Math.sign(c)*Math.abs(c)**(2/n),50+50*Math.sign(s)*Math.abs(s)**(2/n)]};
+const S={rect:mk(a=>sup(a,14)),soft:mk(a=>sup(a,5)),pill:mk(a=>sup(a,2.3)),arch:mk(a=>{const p=sup(a,Math.sin(a)<0?2:16);return p}),flower:mk(a=>{const r=43.5+6.500*Math.cos(8*(a+Math.PI/2));return[50+r*Math.cos(a),50+r*Math.sin(a)]})};
+const seq=['arch','flower','soft'],fr=$('fr'),sc=$('sc'),kids=[...fr.children];let s=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,tm;
+function go(n){s=n;fr.style.clipPath=S[seq[n]];kids.forEach((k,i)=>{k.classList.toggle('on',i==n);if(k.play)i==n&&run?k.play().catch(()=>{}):setTimeout(()=>s!=i&&k.pause(),900)});sc.className='sc s'+n}
+// huruf melebar dan menyempit bergantian, total selalu pas selebar layar
+const wd=$('wd'),L=[...'SHAKILLA'].map(c=>{const i=document.createElement('i');i.textContent=c;wd.append(i);return i});let vis=true,ph=0,last=0;
+function letters(){L.forEach((l,i)=>{const w=Math.max(0,Math.cos(ph-i*.785));l.style.fontStretch=(50+88*w*w*w).toFixed(1)+'%'});wd.style.transform='scaleX('+wd.parentNode.clientWidth/wd.offsetWidth+')'}
+function tick(t){if(run&&vis){ph+=Math.min(50,t-last)*.0009;letters()}last=t;requestAnimationFrame(tick)}
+function play(on){run=on;$('pz').textContent=on?'Jeda':'Putar';clearInterval(tm);go(s);if(on)tm=setInterval(()=>vis&&go((s+1)%3),3600);else vs.forEach(v=>v.pause())}
+$('pz').onclick=()=>play(!run);play(run);document.fonts.load('900 40px A').then(letters);addEventListener('resize',letters);requestAnimationFrame(tick);
+new IntersectionObserver(([e])=>vis=e.isIntersecting).observe($('hero'));
+new IntersectionObserver(([e])=>e.isIntersecting&&run?$('lv').play().catch(()=>{}):$('lv').pause()).observe($('lv'));
+document.querySelectorAll('.rm').forEach(r=>{const m=r.querySelector('.im');m.style.clipPath=S.rect;new IntersectionObserver(([e])=>{r.classList.toggle('go',e.isIntersecting);m.style.clipPath=e.isIntersecting?S[r.dataset.f]:S.rect},{threshold:.35}).observe(r)});
+const f=$('f'),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);f.a.min=iso(new Date());f.a.onchange=()=>{if(!f.a.value)return;const d=new Date(f.a.value);d.setDate(d.getDate()+1);f.b.min=iso(d);if(!f.b.value||f.b.value<f.b.min)f.b.value=f.b.min};
+[f.a,f.b].forEach(i=>i.onclick=()=>{try{i.showPicker()}catch(e){}});
+f.onsubmit=e=>{e.preventDefault();const t=x=>new Date(x+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});open('https://wa.me/628995168584?text='+encodeURIComponent(`Halo Shakilla, saya mau menginap dari ${t(f.a.value)} sampai ${t(f.b.value)} untuk ${f.c.value} orang. Apakah ada kamar kosong?`),'_blank')};
 </script></body></html>
