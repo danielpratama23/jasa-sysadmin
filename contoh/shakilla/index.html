@@ -72,7 +72,7 @@ footer{color:var(--soft);font-size:14px;padding:22px 0 34px}
 </style></head><body>
 <p class="note">Contoh tampilan. Foto dan video stok, bukan Shakilla Homestay. Nanti diganti yang asli.</p>
 <header class="hero" id="hero">
- <div class="win" id="win" aria-hidden="true"><video class="on" muted loop playsinline autoplay data-w="5644276/5644276-hd_1920_1080_25fps" data-m="5644276/5644276-hd_1280_720_25fps"></video><video muted loop playsinline data-w="7749196/7749196-hd_1920_1080_30fps" data-m="7749196/7749196-sd_960_540_30fps"></video></div>
+ <div class="win" id="win" aria-hidden="true"><video class="on" muted loop playsinline autoplay data-w="5644276/5644276-hd_1920_1080_25fps" data-m="5644276/5644276-sd_960_540_25fps" preload="auto"></video><video muted loop playsinline data-w="7749196/7749196-hd_1920_1080_30fps" data-m="7749196/7749196-sd_960_540_30fps"></video></div>
  <nav class="in"><b>Shakilla Homestay</b><a href="tel:+628995168584">0899-5168-584</a></nav>
  <div class="tx in"><h1>Istirahat yang enak di Jogja</h1><p>Homestay di Pogung Baru, Sleman. Nilai 4,9 dari 136 ulasan Google.</p></div>
  <div class="lo in"><a class="btn" href="#tanya">Cek kamar</a><button class="pz" id="pz" type="button">Jeda video</button></div>
@@ -99,11 +99,14 @@ footer{color:var(--soft);font-size:14px;padding:22px 0 34px}
 const $=i=>document.getElementById(i),big=innerWidth>=900,vs=[...document.querySelectorAll('video')],hv=[...$('win').children],lz=[...document.querySelectorAll('.lz')];
 const src=v=>v.src||(v.src='https://videos.pexels.com/video-files/'+(big?v.dataset.w:v.dataset.m)+'.mp4');hv.forEach(src);
 const ph=document.querySelector('.ph'),fit=()=>{const w=innerWidth,h=innerHeight;ph.style.setProperty('--k',w>=900?Math.min(1.16,Math.max(.6,(h-190)/530)):Math.max(.42,Math.min(.66,(h-330)/780,(w-190)/256)))};fit();addEventListener('resize',fit);
-let run=!matchMedia('(prefers-reduced-motion:reduce)').matches,n=0,vis=true,tm;const hit=new Set();
+vs.forEach(v=>{v.muted=v.defaultMuted=true;v.playsInline=true});
+let run=true,n=0,vis=true,tm;const hit=new Set();
 const pl=v=>run&&v.play().catch(()=>{});
 function step(){if(!vis)return;n++;$('sc').className='sc s'+n%3;if(n%3==0){const i=n/3%2;hv.forEach((v,j)=>{v.classList.toggle('on',i==j);i==j?pl(v):setTimeout(()=>v.pause(),2000)})}}
 function play(on){run=on;$('pz').textContent=on?'Jeda video':'Putar video';clearInterval(tm);if(on){pl(hv.find(v=>v.classList.contains('on')));hit.forEach(pl);tm=setInterval(step,4200)}else vs.forEach(v=>v.pause())}
 $('pz').onclick=()=>play(!run);
+// bila browser menahan autoplay (hemat daya), coba lagi begitu siap atau disentuh
+const wake=()=>{if(!run||document.hidden)return;hv.concat([...hit]).forEach(v=>{if(v.paused&&(v.classList.contains('on')||hit.has(v)))pl(v)})};hv[0].addEventListener('canplay',wake);['touchstart','touchend','click','scroll','pageshow'].forEach(e=>addEventListener(e,wake,{passive:true}));document.addEventListener('visibilitychange',wake);
 let op=0;const open_=()=>op++||setTimeout(()=>$('hero').classList.add('open'),500);hv[0].addEventListener('playing',open_,{once:true});setTimeout(open_,2200);play(run);
 new IntersectionObserver(([e])=>vis=e.isIntersecting).observe($('hero'));
 const io=new IntersectionObserver(x=>x.forEach(e=>{const v=e.target;if(e.isIntersecting){src(v);hit.add(v);pl(v)}else{hit.delete(v);v.pause()}}),{rootMargin:'200px'});lz.forEach(v=>io.observe(v));
