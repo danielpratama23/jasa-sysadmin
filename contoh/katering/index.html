@@ -39,13 +39,13 @@ const E=(x,y,a,b,r=0)=>p=>p.ellipse(x,y,a,b,r*Math.PI/180,0,7),Y=(...q)=>p=>{p.m
 const tengah=[E(567,328.5,253,189)],nasi2=[E(1047,235,234,170,4)],sop=[E(577,650,188,153),Y([390,650],[412,757],[772,757],[782,700],[765,640])];
 // urutan = tumpukan di meja; s = bentuk piring, x = bagian yang tertutup piring lain
 const D=[
-{k:'Sambal dan jeruk limau',d:'Sambal goreng, pedas sedang',h:2000,s:[E(747,130,131,92)],x:[...tengah,...nasi2],f:[[0,'#403c3a']],c:[752,125],r:8},
-{k:'Soto ayam',d:'Kuah bening, daun bawang',h:12000,s:[E(483,35,135,123),E(485,92,139,79)],x:tengah,f:[[0,'#cfcac7'],[1,'#3b3836']],c:[483,64],r:-6},
-{k:'Sate ayam',d:'Bumbu kacang, bawang goreng',h:15000,s:[E(138,284,193,134,-6)],x:[E(567,328,262,197)],c:[150,284],r:-9},
-{k:'Nasi goreng spesial',d:'Telur ceplok, kerupuk, acar',h:18000,s:tengah,x:sop,f:[[0,'#dcd8d5']],c:[567,328],r:7},
+{k:'Sambal dan jeruk limau',d:'Sambal goreng, pedas sedang',h:2000,s:[E(747,130,131,92)],x:[E(567,328.5,259,195),E(1047,235,244,180,4)],e:[747,130,0],f:['v','h',[0,'#34312f']],c:[752,125],r:8},
+{k:'Soto ayam',d:'Kuah bening, daun bawang',h:12000,s:[E(483,35,135,123),E(485,92,139,79)],x:[E(567,328.5,257,193)],e:[484,60,0],f:['h',[1,'#2f2c2a']],c:[483,64],r:-6},
+{k:'Sate ayam',d:'Bumbu kacang, bawang goreng',h:15000,s:[E(138,284,193,134,-6)],x:[E(567,328,262,197)],e:[138,284,-6],f:['v'],c:[150,284],r:-9},
+{k:'Nasi goreng spesial',d:'Telur ceplok, kerupuk, acar',h:18000,s:tengah,x:sop,e:[567,328.5,0],f:['h','v',[0,'#e6e3e0']],c:[567,328],r:7},
 {k:'Nasi putih, porsi tambahan',d:'Satu bakul lagi untuk tamu',h:4000,s:nasi2,c:[1010,235],r:9},
 {k:'Nasi putih',d:'Pulen, bawang goreng',h:5000,s:[E(165,650,232,228)],c:[150,600],r:-7,on:1},
-{k:'Sate daging',d:'Bumbu kecap, tomat, bawang merah',h:20000,s:[E(927,578,222,172,12),Y([1030,560],[1136,600],[1136,757],[1010,757])],x:sop,f:[[0,'#dcd8d5']],c:[930,578],r:8},
+{k:'Sate daging',d:'Bumbu kecap, tomat, bawang merah',h:20000,s:[E(927,578,222,172,12),Y([1030,560],[1136,600],[1136,757],[1010,757])],x:[E(577,650,194,159),...sop],e:[927,578,12],f:['v',[0,'#d5d1ce']],c:[930,578],r:8},
 {k:'Sop daging',d:'Tulang, wortel, kentang',h:14000,s:sop,c:[577,640],r:-5}];
 const urut=[5,2,6,7,1,3,0,4],awal=[5,2,7];let n=50;const T=$('t');
 $('m').innerHTML=urut.map(i=>`<li><label><input type="checkbox" value="${i}"><span>${D[i].k}<small>${D[i].d}</small></span><i>+${rp(D[i].h)}</i></label></li>`).join('');
@@ -57,11 +57,12 @@ const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const k=Math.m
  c.width=(x1-x0)*k;c.height=(y1-y0)*k;Object.assign(c.style,{left:x0/W*100+'%',top:y0/H*100+'%',width:(x1-x0)/W*100+'%',height:(y1-y0)/H*100+'%'});c.style.setProperty('--r',d.r+'deg');
  g.setTransform(k,0,0,k,-x0*k,-y0*k);const isi=l=>l.forEach(s=>{g.beginPath();s(g);g.fill()});isi(d.s);
  g.globalCompositeOperation='source-in';g.drawImage(img,0,0,W,H);
- if(d.x){g.globalCompositeOperation='destination-out';isi(d.x);(d.f||[]).forEach(([j,w])=>{g.globalCompositeOperation='destination-over';g.fillStyle=w;g.beginPath();d.s[j](g);g.fill()})}
+ if(d.x){g.globalCompositeOperation='destination-out';isi(d.x);const u=new Path2D();d.s.forEach(s=>{const q=new Path2D();s(q);u.addPath(q)});(d.f||[]).forEach(o=>{if(o[1]){g.globalCompositeOperation='destination-over';g.fillStyle=o[1];g.beginPath();d.s[o[0]](g);g.fill();return}
+ const m=document.createElement('canvas');m.width=c.width;m.height=c.height;m.getContext('2d').drawImage(c,0,0);const[ex,ey,er]=d.e,q=er*Math.PI/180;g.save();g.clip(u);g.globalCompositeOperation='destination-over';g.translate(ex,ey);g.rotate(q);g.scale(o=='h'?-1:1,o=='v'?-1:1);g.rotate(-q);g.translate(-ex,-ey);g.drawImage(m,x0,y0,x1-x0,y1-y0);g.restore()})}
  d.cv=c;T.append(c)});D.forEach(d=>T.append(d.b));awal.forEach((i,j)=>setTimeout(()=>{if(!box(i).checked){box(i).checked=true;put(i)}},350+j*420))};
 img.onerror=()=>{T.style.background='#1d1a18 center/cover url('+img.src+')'};img.src=document.querySelector('link[as=image]').href;
 function put(i){const d=D[i],on=box(i).checked;if(d.cv)d.cv.className=on?'on':d.cv.className?'off':'';d.b.className=on?'h':'';sum()}
-function sum(){const s=urut.filter(i=>box(i).checked),h=s.reduce((a,i)=>a+D[i].h,0);$('qt').textContent=n;$('u').textContent=s.length?`${n} orang, ${rp(h)}/orang`:'Belum ada menu';$('tt').textContent=rp(h*n);$('go').disabled=!s.length;
+function sum(){const s=urut.filter(i=>box(i).checked),h=s.reduce((a,i)=>a+D[i].h,0);$('qt').textContent=n;$('u').textContent=s.length?`${n} orang × ${rp(h)}`:'Belum ada menu';$('tt').textContent=rp(h*n);$('go').disabled=!s.length;
 $('wa').textContent=`Halo, saya mau pesan prasmanan untuk ${n} orang.\n\n${s.map(i=>'- '+D[i].k).join('\n')}\n\nTotal: ${rp(h*n)}\nTanggal berapa yang masih kosong?`}
 $('m').onchange=e=>put(+e.target.value);$('pl').onclick=()=>{n+=10;sum()};$('mi').onclick=()=>{n=Math.max(20,n-10);sum()};$('go').onclick=()=>$('dl').showModal();$('cl').onclick=()=>$('dl').close();sum();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let tx=0,ty=7,x=0,y=7,r=0;const f=()=>{x+=(tx-x)*.09;y+=(ty-y)*.09;T.style.setProperty('--ry',x.toFixed(2)+'deg');T.style.setProperty('--rx',y.toFixed(2)+'deg');if(Math.abs(tx-x)+Math.abs(ty-y)>.02)requestAnimationFrame(f);else r=0};
