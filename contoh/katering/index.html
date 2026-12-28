@@ -14,6 +14,7 @@ main{max-width:1160px;margin:auto;padding:0 20px;display:grid;gap:26px}
 h1{font-size:clamp(46px,13vw,94px);line-height:.92;letter-spacing:-.035em;font-weight:850;margin:22px 0 14px;text-wrap:balance}
 .lead{font-size:20px;max-width:34ch;margin:0 0 22px}
 .box{width:100%;max-width:520px;margin:auto;display:block;filter:drop-shadow(0 16px 0 #d99d12)}
+.stage{max-width:600px;margin:auto;min-height:200px}.hint{text-align:center;font-size:16px;font-weight:600;margin:0}
 .pick{background:var(--santan);border-radius:30px;padding:26px 20px}
 h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
 fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:10px}
@@ -36,17 +37,17 @@ fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:700;font-size:19p
 dialog{border:0;border-radius:26px;padding:26px 22px;max-width:430px;width:calc(100% - 32px);background:var(--santan);color:var(--manggis)}dialog::backdrop{background:#3a0a1ecc}
 dialog h2{font-size:27px}dialog button{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--manggis);color:#fff;font-weight:700}
 .pop{animation:pop .38s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.7)}}
-@media(min-width:900px){main{grid-template-columns:1.02fr .98fr;gap:20px 56px;align-items:start}.l{position:sticky;top:16px}.pick{padding:34px 32px;margin-top:26px}.box{max-width:470px;margin-top:22px}h1{font-size:82px}.wrap{grid-column:1/-1;grid-template-columns:1.02fr .98fr;gap:56px}.bar{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
+@media(min-width:900px){main{grid-template-columns:1.02fr .98fr;gap:20px 56px;align-items:start}.l{position:sticky;top:16px}.pick{padding:34px 32px;margin-top:26px}.box{max-width:470px;margin-top:22px}.stage{margin-top:-6px}h1{font-size:82px}.wrap{grid-column:1/-1;grid-template-columns:1.02fr .98fr;gap:56px}.bar{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div class="note">Halaman contoh. Nama, menu, dan harga cuma ilustrasi.</div>
 <header><span>Dapur Bu Contoh</span><a href="#menu">Lihat menu</a></header>
 <main><section class="l"><h1>Isi box&shy;nya, Kakak yang atur.</h1><p class="lead">Nasi box untuk rapat, pengajian, dan syukuran di Jogja. Mulai 20 box.</p>
-<svg class="box" viewBox="0 0 500 500" role="img" aria-label="Gambar nasi box sesuai pilihan"><rect x="6" y="6" width="488" height="488" rx="44" fill="#b9783c"/><rect x="20" y="20" width="460" height="460" rx="34" fill="#e8b777"/>
+<div class="stage" id="stage"><svg class="box" viewBox="0 0 500 500" role="img" aria-label="Gambar nasi box sesuai pilihan"><rect x="6" y="6" width="488" height="488" rx="44" fill="#b9783c"/><rect x="20" y="20" width="460" height="460" rx="34" fill="#e8b777"/>
 <g fill="#f7dcb0"><rect x="36" y="36" width="250" height="206" rx="26"/><rect x="302" y="36" width="162" height="206" rx="26"/><rect x="36" y="258" width="282" height="206" rx="26"/><rect x="334" y="258" width="130" height="95" rx="24"/><rect x="334" y="369" width="130" height="95" rx="24"/></g>
 <path d="M44 70c40-26 190-34 234-8 8 60 4 130-8 168-60 12-170 8-220-6-10-50-12-110-6-154z" fill="#2f7d47"/><path d="M50 150C120 138 200 138 272 144" stroke="#1f5c33" stroke-width="4" fill="none"/><g stroke="#276b3c" stroke-width="2.500">
 <path d="M80 60l-8 86M120 54l-6 86M160 52l-3 86M200 52l2 86M240 56l6 86M70 152l8 72M112 146l5 84M158 144l2 88M204 144l-2 88M244 148l-6 80"/></g>
-<g id="main"></g><g id="veg"></g><g id="rice"></g><g id="sam"></g><g id="ex"></g></svg></section>
+<g id="main"></g><g id="veg"></g><g id="rice"></g><g id="sam"></g><g id="ex"></g></svg></div><p class="hint" id="hint" hidden>Geser untuk memutar box</p></section>
 <form class="pick" onsubmit="return false"><h2>Susun nasi box</h2>
 <fieldset><legend>Lauk utama</legend><div class="o" id="fm"></div></fieldset>
 <fieldset><legend>Sayur</legend><div class="o" id="fv"></div></fieldset>
@@ -80,13 +81,14 @@ const X={
 const mk=(id,o,type,name,def)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="${type}" name="${name}" value="${k}"${def.includes(k)?' checked':''}><span>${k}<small>${type=='radio'&&name=='m'?rp(v[0]):v[0]?'+'+rp(v[0]):name=='e'?'gratis':''}</small></span></label>`).join('');
 mk('fm',M,'radio','m',['Ayam bakar']);mk('fv',V,'radio','v',['Capcay']);mk('fe',X,'checkbox','e',['Sambal','Kerupuk','Telur balado','Semangka']);
 s=11;$('rice').innerHTML=rice();
-const last={};const put=(id,key,fn)=>{if(last[id]===key)return;const first=!(id in last);last[id]=key;s=23;$(id).innerHTML=key?`<g class="${first?'':'pop'}">${fn()}</g>`:''};
+const last={};const put=(id,key,fn)=>{if(last[id]===key)return;const first=!(id in last);last[id]=key;s=23;if(!$(id))return;$(id).innerHTML=key?`<g class="${first?'':'pop'}">${fn()}</g>`:''};
 const cek=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
-function up(){const m=cek('m')[0],v=cek('v')[0],e=cek('e');put('main',m,M[m][1]);put('veg',v,V[v][1]);
-for(const k in X){let g=$('x'+X[k][2]);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='x'+X[k][2];$('ex').append(g)}put(g.id,e.includes(k)?k:'',X[k][1])}
+let B3=null;function up(){const m=cek('m')[0],v=cek('v')[0],e=cek('e');if(B3){B3.set('main',m);B3.set('veg',v);for(const k in X)B3.set(k,e.includes(k)?k:'')}put('main',m,M[m][1]);put('veg',v,V[v][1]);
+for(const k in X){if(B3)break;let g=$('x'+X[k][2]);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='x'+X[k][2];$('ex').append(g)}put(g.id,e.includes(k)?k:'',X[k][1])}
 const n=Math.max(20,Math.min(5000,parseInt($('n').value.replace(/\D/g,''))||20)),u=M[m][0]+V[v][0]+e.reduce((a,k)=>a+X[k][0],0);
 $('u').textContent=`${n} box, ${rp(u)}/box`;$('t').textContent=rp(n*u);
 $('w').textContent=`Halo, saya mau pesan ${n} nasi box.\nLauk: ${m}\nSayur: ${v}\nTambahan: ${e.join(', ')||'tidak ada'}\nTotal: ${rp(n*u)}\n\nBisa untuk tanggal berapa, ya?`;return n}
 document.querySelector('form').addEventListener('input',up);$('n').addEventListener('change',()=>{$('n').value=up()});
 $('m').onclick=()=>{$('n').value=Math.max(20,up()-10);up()};$('p').onclick=()=>{$('n').value=up()+10;up()};$('go').onclick=()=>{up();$('d').showModal()};up();
+addEventListener('load',()=>{const j=document.createElement('script');j.src='box3d.js';j.onload=()=>{try{B3=box3d($('stage'),matchMedia('(prefers-reduced-motion:reduce)').matches)}catch(e){B3=null}if(B3){$('hint').hidden=false;up()}};document.body.append(j)});
 </script></body></html>
