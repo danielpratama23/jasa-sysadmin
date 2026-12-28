@@ -1,0 +1,92 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dapur Bu Contoh, nasi box Jogja</title><meta name="robots" content="noindex"><meta name="description" content="Contoh halaman katering: susun nasi box, lihat totalnya, kirim pesanan lewat WhatsApp.">
+<style>
+@font-face{font-family:Gab;src:url(gabarito.woff2);font-weight:400 900;font-display:swap}
+:root{--kunyit:#ffc93c;--santan:#fffaf0;--manggis:#5a1230;--daun:#23683c;--cabai:#d8321f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Gab,system-ui,sans-serif;background:var(--kunyit);color:var(--manggis);font-size:18px;line-height:1.45;padding-bottom:96px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--manggis);outline-offset:3px}
+.note{background:var(--manggis);color:#ffe9b0;font-size:15px;padding:9px 20px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1160px;margin:auto;padding:18px 20px 0;font-weight:700;font-size:20px}
+header a{color:inherit;font-size:17px;font-weight:600;padding:10px 0}
+main{max-width:1160px;margin:auto;padding:0 20px;display:grid;gap:26px}
+h1{font-size:clamp(46px,13vw,94px);line-height:.92;letter-spacing:-.035em;font-weight:850;margin:22px 0 14px;text-wrap:balance}
+.lead{font-size:20px;max-width:34ch;margin:0 0 22px}
+.box{width:100%;max-width:520px;margin:auto;display:block;filter:drop-shadow(0 16px 0 #d99d12)}
+.pick{background:var(--santan);border-radius:30px;padding:26px 20px}
+h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:10px}
+.o{display:flex;flex-wrap:wrap;gap:9px}
+.o label{position:relative}.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.o span{display:flex;gap:8px;align-items:baseline;min-height:48px;padding:11px 16px;border:2px solid #e4d6bb;border-radius:14px;font-weight:600;background:#fff}
+.o small{font-size:15px;font-weight:500;color:#7d5164}
+.o input:checked+span{background:var(--daun);border-color:var(--daun);color:#fff}.o input:checked+span small{color:#d4efd9}
+.o input:focus-visible+span{outline:3px solid var(--manggis);outline-offset:2px}
+.q{display:flex;gap:10px;align-items:center}.q button{width:52px;height:52px;border-radius:50%;border:0;background:var(--manggis);color:#fff;font-size:26px;line-height:1}
+.q input{width:84px;height:52px;border:2px solid #e4d6bb;border-radius:14px;text-align:center;font-weight:700;font-size:22px;background:#fff}
+.q em{white-space:nowrap;font-style:normal;font-size:16px}
+.wa{background:#dcf8c6;color:#143021;border-radius:18px 18px 4px 18px;padding:15px 17px;white-space:pre-line;font-size:17px}
+.wrap{display:grid;gap:26px;padding:40px 0 10px}
+.menu{list-style:none;padding:0;margin:0}.menu li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:2px solid #e5a91c;font-size:21px;font-weight:700}.menu li b{white-space:nowrap}.menu p{margin:2px 0 0;font-size:17px;font-weight:450}
+.info p{margin:0 0 14px;font-size:19px}
+.bar{position:fixed;inset:auto 0 0;background:var(--manggis);color:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:5}
+.bar b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}.bar small{white-space:nowrap;font-size:15px;color:#f3cbd8}
+.bar button{border:0;border-radius:16px;background:var(--kunyit);color:var(--manggis);font-weight:750;font-size:18px;min-height:52px;padding:0 18px;white-space:nowrap}
+dialog{border:0;border-radius:26px;padding:26px 22px;max-width:430px;width:calc(100% - 32px);background:var(--santan);color:var(--manggis)}dialog::backdrop{background:#3a0a1ecc}
+dialog h2{font-size:27px}dialog button{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--manggis);color:#fff;font-weight:700}
+.pop{animation:pop .38s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.7)}}
+@media(min-width:900px){main{grid-template-columns:1.02fr .98fr;gap:20px 56px;align-items:start}.l{position:sticky;top:16px}.pick{padding:34px 32px;margin-top:26px}.box{max-width:470px;margin-top:22px}h1{font-size:82px}.wrap{grid-column:1/-1;grid-template-columns:1.02fr .98fr;gap:56px}.bar{padding-inline:max(20px,calc((100vw - 1120px)/2))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="note">Halaman contoh. Nama, menu, dan harga cuma ilustrasi.</div>
+<header><span>Dapur Bu Contoh</span><a href="#menu">Lihat menu</a></header>
+<main><section class="l"><h1>Isi box&shy;nya, Kakak yang atur.</h1><p class="lead">Nasi box untuk rapat, pengajian, dan syukuran di Jogja. Mulai 20 box.</p>
+<svg class="box" viewBox="0 0 500 500" role="img" aria-label="Gambar nasi box sesuai pilihan"><rect x="6" y="6" width="488" height="488" rx="44" fill="#b9783c"/><rect x="20" y="20" width="460" height="460" rx="34" fill="#e8b777"/>
+<g fill="#f7dcb0"><rect x="36" y="36" width="250" height="206" rx="26"/><rect x="302" y="36" width="162" height="206" rx="26"/><rect x="36" y="258" width="282" height="206" rx="26"/><rect x="334" y="258" width="130" height="95" rx="24"/><rect x="334" y="369" width="130" height="95" rx="24"/></g>
+<path d="M44 70c40-26 190-34 234-8 8 60 4 130-8 168-60 12-170 8-220-6-10-50-12-110-6-154z" fill="#2f7d47"/><path d="M50 150C120 138 200 138 272 144" stroke="#1f5c33" stroke-width="4" fill="none"/><g stroke="#276b3c" stroke-width="2.500">
+<path d="M80 60l-8 86M120 54l-6 86M160 52l-3 86M200 52l2 86M240 56l6 86M70 152l8 72M112 146l5 84M158 144l2 88M204 144l-2 88M244 148l-6 80"/></g>
+<g id="main"></g><g id="veg"></g><g id="rice"></g><g id="sam"></g><g id="ex"></g></svg></section>
+<form class="pick" onsubmit="return false"><h2>Susun nasi box</h2>
+<fieldset><legend>Lauk utama</legend><div class="o" id="fm"></div></fieldset>
+<fieldset><legend>Sayur</legend><div class="o" id="fv"></div></fieldset>
+<fieldset><legend>Tambahan, boleh lebih dari satu</legend><div class="o" id="fe"></div></fieldset>
+<fieldset style="margin:0"><legend><label for="n">Jumlah box</label></legend><div class="q"><button type="button" id="m" aria-label="Kurangi 10 box">−</button><input id="n" inputmode="numeric" value="50"><button type="button" id="p" aria-label="Tambah 10 box">+</button><em>minimal 20</em></div></fieldset></form>
+<div class="wrap" id="menu"><section><h2>Paket yang sering dipesan</h2><ul class="menu"><li><div>Nasi box ayam bakar<p>Capcay, sambal, kerupuk</p></div><b>Rp23.000</b></li><li><div>Nasi box rendang<p>Buncis, telur, sambal, buah</p></div><b>Rp33.000</b></li><li><div>Tumpeng mini<p>Untuk 5 orang, 6 macam lauk</p></div><b>Rp185.000</b></li></ul></section>
+<section class="info"><h2>Pesan dan antar</h2><p>Pesan paling lambat sehari sebelum acara. Untuk lebih dari 200 box, tiga hari sebelumnya.</p><p>Gratis antar di dalam ring road untuk 50 box ke atas.</p><p>Bayar DP 50%, sisanya saat pesanan sampai.</p></section></div></main>
+<div class="bar"><div><small id="u"></small><b id="t"></b></div><button id="go">Pesan lewat WA</button></div>
+<dialog id="d"><h2>Pesan ini yang masuk ke WA katering</h2><div class="wa" id="w"></div><button onclick="d.close()">Ubah pilihan</button></dialog>
+<script>
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a),$=i=>document.getElementById(i);
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const bits=(n,cx,cy,rx,ry,f)=>{let o='';for(let i=0;i<n;i++){const a=R()*6.283,q=Math.sqrt(R());o+=f(cx+Math.cos(a)*q*rx,cy+Math.sin(a)*q*ry)}return o};
+const speck=(n,cx,cy,rx,ry,cols,r=3)=>bits(n,cx,cy,rx,ry,(x,y)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr(r*.6,r*1.5).toFixed(1)}" ry="${rr(r*.4,r).toFixed(1)}" fill="${cols[R()*cols.length|0]}" transform="rotate(${R()*180|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`);
+const rice=()=>`<path d="M58 368c-6-60 44-98 118-98s126 36 120 98c-4 56-50 84-120 84S62 426 58 368z" fill="#efe6d2"/><path d="M66 362c-2-52 44-84 110-84s114 32 110 84c-4 48-46 74-110 74S70 410 66 362z" fill="#fff"/>`+speck(420,176,360,104,76,['#fff','#f4ecdb','#fbf6ea','#ebe1cc'],5.200)+speck(34,176,346,54,34,['#a85a1c','#c9772a','#8a4413'],5);
+const thigh=(c1,c2,c3,ch)=>`<g transform="rotate(-14 160 140)"><path d="M232 128l34-10c8-10 22-4 19 7 9 6 3 20-9 17l-36 8z" fill="#fff3dc"/><path d="M62 146c-4-46 38-74 88-70 44 4 66 30 96 46 8 8 6 22-4 28-34 14-52 48-98 50-46 2-78-18-82-54z" fill="${c1}"/><path d="M78 138c2-32 36-50 74-46 34 4 52 24 74 38-30 6-44 30-82 34-36 2-64-4-66-26z" fill="${c2}"/>${speck(ch?26:70,146,136,70,42,c3,ch?7:4.500)}${ch?'<path d="M96 108l36 62M130 98l36 66M164 100l28 48" stroke="#3b1408" stroke-width="7" stroke-linecap="round" opacity=".62"/>':''}</g>`;
+const M={
+'Ayam goreng':[20000,()=>thigh('#b9651a','#e39a35',['#f3bd5c','#c6731f','#ffd98a','#9c4f10'])],
+'Ayam bakar':[21000,()=>thigh('#7a2c0d','#b4501a',['#d9772a','#5c1e08','#e79243'],1)],
+'Rendang':[26000,()=>[[110,112,-12],[186,100,14],[146,162,6],[222,160,-20],[84,178,20]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-40-14c10-18 58-22 74-6 12 14 8 38-8 44-22 8-56 8-66-6-6-10-6-22 0-32z" fill="#3f1a0c"/><path d="M-32-12c12-12 46-14 58-4 8 8 4 20-8 24-18 4-44 4-50-4-4-6-4-10 0-16z" fill="#6e3216"/><path d="M-24-4c14-6 30-6 44 0M-20 6c12-4 24-4 34 0" stroke="#92502a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`).join('')+speck(70,154,138,96,62,['#a8622f','#5b260f','#c98247'],4)],
+'Ikan bakar':[24000,()=>`<g transform="rotate(-10 160 140)"><path d="M236 138l44-34c6 22 6 48 0 70z" fill="#7d3b14"/><path d="M44 142c26-52 94-66 144-44 28 12 44 28 56 40-12 14-28 32-56 44-50 20-118 8-144-40z" fill="#8f4517"/><path d="M58 138c26-38 82-48 126-30 24 10 38 20 48 30-18 10-40 16-70 18-40 2-84 0-104-18z" fill="#c9762b"/><path d="M116 96l18 84M146 92l18 90M176 98l14 78" stroke="#47190a" stroke-width="8" stroke-linecap="round" opacity=".7"/><circle cx="78" cy="132" r="8" fill="#fff"/><circle cx="78" cy="132" r="4" fill="#2a0f06"/><path d="M100 104c-10 22-10 50 2 72" stroke="#6b2f10" stroke-width="4" fill="none"/></g><g transform="translate(226 206)"><circle r="21" fill="#7fb52c"/><circle r="16" fill="#e4f2a6"/><path d="M0-15V15M-15 0H15M-10-10L10 10M10-10L-10 10" stroke="#b6d65b" stroke-width="2"/></g>`]};
+const V={
+'Tumis buncis':[0,()=>bits(46,383,140,56,76,(x,y)=>{const a=rr(-50,50)|0;return`<g transform="translate(${x|0} ${y|0}) rotate(${a})"><rect x="-26" y="-5" width="52" height="10" rx="5" fill="${['#3f8f3a','#58a946','#2f7a34'][R()*3|0]}"/><path d="M-20-1H18" stroke="#8ccb6a" stroke-width="2"/></g>`})+speck(16,383,140,54,72,['#d8321f','#f0b63a'],6)],
+'Capcay':[1000,()=>bits(20,383,140,54,74,(x,y)=>`<path transform="translate(${x|0} ${y|0}) rotate(${R()*360|0})" d="M-24 4c0-18 18-26 28-18 16-2 24 14 14 24-14 14-40 10-42-6z" fill="${['#74b84c','#4f9a3d','#a9d46f'][R()*3|0]}"/>`)+bits(11,383,140,52,70,(x,y)=>`<g transform="translate(${x|0} ${y|0})"><circle r="15" fill="#f07d1c"/><circle r="8" fill="#f9a64a"/></g>`)+bits(8,383,140,52,70,(x,y)=>`<g fill="#fff6e0" stroke="#e5d5ac" stroke-width="2"><circle cx="${x|0}" cy="${y|0}" r="10"/><circle cx="${(x+13)|0}" cy="${(y+4)|0}" r="9"/><circle cx="${(x+4)|0}" cy="${(y+12)|0}" r="9"/></g>`)],
+'Lalapan':[0,()=>`<path d="M312 60c40-24 110-22 142 6 6 50 2 120-12 162-36 12-90 10-124-6-10-50-12-112-6-162z" fill="#8cc95a"/><path d="M382 48c-6 60-6 120 4 178M350 90c14 10 24 20 32 34M422 86c-14 12-26 22-38 40M340 150c18 8 30 16 42 30M430 150c-18 8-32 18-44 32" stroke="#c6e79a" stroke-width="5" fill="none" stroke-linecap="round"/>`+[[350,190],[388,206],[424,186],[372,168],[410,160]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="23" fill="#3c8a3c"/><circle r="19" fill="#dff1b4"/><g fill="#b7d77a"><ellipse cy="-9" rx="3" ry="5"/><ellipse cy="9" rx="3" ry="5"/><ellipse cx="-9" rx="5" ry="3"/><ellipse cx="9" rx="5" ry="3"/></g></g>`).join('')+[[344,96],[424,104],[386,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20" fill="#d8321f"/><path d="M${x-10} ${y-9}q8-7 15-3" stroke="#ff9a82" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')]};
+const X={
+'Sambal':[0,()=>`<path d="M346 306c0-24 24-36 54-36s54 12 54 36-24 34-54 34-54-10-54-34z" fill="#a81d10"/><path d="M356 302c2-16 20-24 44-24s42 8 44 24c-4 14-20 22-44 22s-42-8-44-22z" fill="#d8321f"/>`+speck(46,399,303,42,20,['#ffd36b','#f0603c','#8d140a','#fff0b8'],3),'sam'],
+'Telur balado':[4000,()=>`<g transform="translate(286 408) rotate(-18)"><ellipse rx="35" ry="27" fill="#b52412"/><ellipse rx="31" ry="23" fill="#fff"/><circle cx="3" r="13" fill="#ffb21c"/><circle cx="0" cy="-3" r="5" fill="#ffd676"/></g><g transform="translate(76 422) rotate(24)"><ellipse rx="33" ry="25" fill="#b52412"/><ellipse rx="29" ry="21" fill="#fff"/><circle cx="-3" r="12" fill="#ffb21c"/></g>`,'egg'],
+'Kerupuk':[1000,()=>`<g transform="translate(262 292)">${bits(1,0,0,1,1,()=>'')}<path d="M-44 4c-8-22 12-44 34-38 14-14 44-8 48 14 16 12 10 40-10 44-14 16-44 14-52-2-14 0-22-8-20-18z" fill="#fde3a4" stroke="#e9bd62" stroke-width="4"/><path d="M-26 2c4-16 20-18 26-6 10-10 24-2 20 10M-12 18c8-8 18-6 22 2" stroke="#e2b050" stroke-width="4" fill="none" stroke-linecap="round"/></g>`,'ker'],
+'Semangka':[3000,()=>`<path d="M344 446a56 62 0 0 1 112 0z" fill="#23683c"/><path d="M351 442a49 54 0 0 1 98 0z" fill="#e9f5cf"/><path d="M357 438a43 47 0 0 1 86 0z" fill="#ee3d3a"/>${[[380,424],[400,412],[420,426],[401,430],[388,408],[414,408]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="5" fill="#3a0a14"/>`).join('')}`,'buah']};
+const mk=(id,o,type,name,def)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="${type}" name="${name}" value="${k}"${def.includes(k)?' checked':''}><span>${k}<small>${type=='radio'&&name=='m'?rp(v[0]):v[0]?'+'+rp(v[0]):name=='e'?'gratis':''}</small></span></label>`).join('');
+mk('fm',M,'radio','m',['Ayam bakar']);mk('fv',V,'radio','v',['Capcay']);mk('fe',X,'checkbox','e',['Sambal','Kerupuk','Telur balado','Semangka']);
+s=11;$('rice').innerHTML=rice();
+const last={};const put=(id,key,fn)=>{if(last[id]===key)return;const first=!(id in last);last[id]=key;s=23;$(id).innerHTML=key?`<g class="${first?'':'pop'}">${fn()}</g>`:''};
+const cek=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
+function up(){const m=cek('m')[0],v=cek('v')[0],e=cek('e');put('main',m,M[m][1]);put('veg',v,V[v][1]);
+for(const k in X){let g=$('x'+X[k][2]);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='x'+X[k][2];$('ex').append(g)}put(g.id,e.includes(k)?k:'',X[k][1])}
+const n=Math.max(20,Math.min(5000,parseInt($('n').value.replace(/\D/g,''))||20)),u=M[m][0]+V[v][0]+e.reduce((a,k)=>a+X[k][0],0);
+$('u').textContent=`${n} box, ${rp(u)}/box`;$('t').textContent=rp(n*u);
+$('w').textContent=`Halo, saya mau pesan ${n} nasi box.\nLauk: ${m}\nSayur: ${v}\nTambahan: ${e.join(', ')||'tidak ada'}\nTotal: ${rp(n*u)}\n\nBisa untuk tanggal berapa, ya?`;return n}
+document.querySelector('form').addEventListener('input',up);$('n').addEventListener('change',()=>{$('n').value=up()});
+$('m').onclick=()=>{$('n').value=Math.max(20,up()-10);up()};$('p').onclick=()=>{$('n').value=up()+10;up()};$('go').onclick=()=>{up();$('d').showModal()};up();
+</script></body></html>
