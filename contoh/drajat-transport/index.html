@@ -40,7 +40,7 @@ header .btn{min-height:44px;padding:0 17px;font-size:16px}
 .besar{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:900;font-stretch:125%;font-size:22vw;line-height:.8;letter-spacing:-.055em;white-space:nowrap;user-select:none}
 .besar span{display:inline-block;transform-origin:50% 0}
 .mbl{position:absolute;left:50%;bottom:4%;width:min(92vw,900px);transform:translateX(-50%)}
-.mbl img{filter:brightness(1.13) contrast(1.06);width:100%;max-height:clamp(220px,58vw,500px);object-fit:contain;object-position:50% 100%}
+.mbl img{width:100%;max-height:clamp(220px,58vw,500px);object-fit:contain;object-position:50% 100%}
 .mbl:before{content:"";position:absolute;left:4%;right:4%;bottom:-3.5%;height:13%;background:radial-gradient(closest-side,#000 25%,transparent);z-index:-1}
 .bawah{position:relative;z-index:2;display:grid;gap:22px;padding-bottom:34px}
 h1{font-size:clamp(34px,3.7vw,54px);max-width:19ch}
@@ -79,6 +79,14 @@ form .btn{grid-column:1/-1;margin-top:16px;width:100%}
 .krt .btn{margin-top:auto;background:#fff;color:var(--teks);border:1.5px solid var(--grs)}
 .krt .btn:hover,.krt:hover .btn{background:var(--merah);border-color:var(--merah);color:#fff}
 
+.ket{color:var(--redup);max-width:40ch}
+.h2b{margin:64px 0 24px}
+.rmb{display:grid;gap:14px}
+.ft{display:block;border-radius:14px;overflow:hidden;background:var(--hitam);color:#fff}
+.ft img{width:100%;height:auto}
+.ft span{display:block;padding:18px 20px 20px;color:#c5c9ce}
+.ft b{display:block;color:#fff;font-size:23px;font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.2}
+.ft:hover b{color:#ff5a5f}
 /* luxury */
 .lux{background:var(--hitam);color:#fff;display:grid}
 .lux .a{aspect-ratio:4/3;width:100%;object-fit:cover}
@@ -108,10 +116,12 @@ blockquote{background:var(--abu);border-radius:14px;padding:28px 26px;font-size:
 footer{background:var(--merah);color:#fff;padding:60px 0 46px}
 footer .w{display:grid;gap:30px}
 footer h2{font-size:clamp(38px,6.4vw,88px)}
+details{font-size:14px;line-height:1.55}summary{cursor:pointer;min-height:32px;width:fit-content}details p{max-width:90ch;padding-top:6px}details a{text-decoration:underline}
 footer .btn{background:#fff;color:var(--teks)}footer .btn:hover{background:var(--hitam);color:#fff}
 .al{display:grid;gap:18px;border-top:1px solid rgba(255,255,255,.35);padding-top:24px}
 .al a{text-decoration:underline;text-underline-offset:4px}
 
+@media(min-width:960px){.h2b{margin:100px 0 34px}.rmb{grid-template-columns:1.333fr 2.01fr;gap:20px}.ft{display:flex;flex-direction:column}.ft img{flex:1;object-fit:cover}.ft:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.ft:nth-child(3) span{padding:40px 60px;font-size:19px}.ft:nth-child(3) b{font-size:44px;margin-bottom:8px}}
 @media(max-width:699px){.krt{padding:16px 14px 14px}.krt h3{font-size:18px}.krt p{font-size:15px;line-height:1.35}.krt .g{height:106px;margin:12px 0 16px}.krt .btn{min-height:46px;padding:0 8px}header .btn{padding:0 13px}header .btn b{display:none}}
 @media(min-width:700px){.dua{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){
@@ -152,7 +162,8 @@ footer .btn{background:#fff;color:var(--teks)}footer .btn:hover{background:var(-
 <label>Orang<input type="number" id="fo" min="1" max="200" value="4" inputmode="numeric"></label><label>Tujuan<input id="fj" placeholder="Borobudur" autocomplete="off"></label>
 <button class="btn"><svg><use href="#wa"/></svg>Cek harga</button></form></div></section>
 
-<section class="armada" id="armada"><div class="w"><div class="kpl"><h2>Pilih mobilnya</h2><div class="saring" id="saring" role="group" aria-label="Saring armada"></div></div><div class="kisi" id="kisi"></div></div></section>
+<section class="armada" id="armada"><div class="w"><div class="kpl"><h2>Pilih mobilnya</h2><p class="ket">Semua sudah termasuk sopir. Warna dan tahun unit bisa beda dari foto.</p></div><div class="kisi" id="kisi"></div>
+<h2 class="h2b">Rombongan dan acara</h2><div class="rmb" id="besarbesar"></div></div></section>
 
 <section class="lux" id="luxury"><img class="a" src="luxury.webp" loading="lazy" alt="Kabin Hiace Premio Luxury dengan lampu plafon dan layar karaoke">
 <div class="t"><img class="b" src="kursi.webp" loading="lazy" alt="Captain seat kulit di dalam Hiace Premio Luxury"><h2>Hiace Premio Luxury</h2><p>Ruang tamu yang bisa jalan. Buat keluarga besar atau tamu kantor yang mau duduk nyaman sampai tujuan.</p>
@@ -166,26 +177,28 @@ footer .btn{background:#fff;color:var(--teks)}footer .btn:hover{background:var(-
 <div class="dua"><blockquote>“Supirnya Mas Ahmad ramah dan yang pasti sangat menguasai medan.”</blockquote><blockquote>“Pelayanan bagus dg armada yg bersih”</blockquote></div></div></section>
 
 <footer id="lokasi"><div class="w"><div class="atas"><h2>Berangkat kapan?</h2><a class="btn wa" data-m="" href="#"><svg><use href="#wa"/></svg>0812-2582-2131</a></div>
-<div class="al"><p>Jl. Kantil No.1a, Krodan, Maguwoharjo, Depok, Sleman, Yogyakarta 55282</p><p>Buka 24 jam</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">Buka di Google Maps</a></p></div></div></footer>
+<div class="al"><p>Jl. Kantil No.1a, Krodan, Maguwoharjo, Depok, Sleman, Yogyakarta 55282</p><p>Buka 24 jam</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">Buka di Google Maps</a></p></div>
+<details><summary>Kredit foto</summary><p>Sebagian foto mobil dari Wikimedia Commons, latarnya dihapus: Alphard oleh Dinkun Chen, Innova dan Hiace Commuter oleh Alex Neman, Fortuner dan Pajero Sport oleh オーバードライブ83, Hiace Premio oleh Sulthan Naufal. Lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>, potongannya berlisensi sama. File asli: <a href="https://commons.wikimedia.org/wiki/File:TOYOTA_ALPHARD_HYBRID_%28AH30%29_China_%2843%29.jpg" target="_blank" rel="noopener">Alphard</a>, <a href="https://commons.wikimedia.org/wiki/File:2017_Toyota_Kijang_Innova_2.4_V.jpg" target="_blank" rel="noopener">Innova</a>, <a href="https://commons.wikimedia.org/wiki/File:2017_Toyota_HiAce_%28front%29.jpg" target="_blank" rel="noopener">Commuter</a>, <a href="https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.4_VRZ_4x2_GUN165R_%2820220106%29.jpg" target="_blank" rel="noopener">Fortuner</a>, <a href="https://commons.wikimedia.org/wiki/File:2018_Mitsubishi_Pajero_Sport_Dakar_4x2_2.4_KR1W_%2820190622%29.jpg" target="_blank" rel="noopener">Pajero</a>, <a href="https://commons.wikimedia.org/wiki/File:Toyota_HiAce_Premio_in_Melasti_Beach%2C_Bali_%2825-03-2026%29.jpg" target="_blank" rel="noopener">Premio</a>.</p></details></div></footer>
 
 <script>
 const WA='6281225822131',$=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const link=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),tanya=m=>link(m?`Halo Drajat Transport, saya mau tanya harga dan jadwal ${m}.`:'Halo Drajat Transport, saya mau tanya sewa mobil.');
 document.querySelectorAll('.wa').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=tanya(a.dataset.m)});
-const A=[['alphard','Alphard / Vellfire','VIP, dengan sopir','Mobil'],['innova','Innova Reborn / Venturer','Mobil keluarga, dengan sopir','Mobil'],['fortuner','Fortuner VRZ','SUV, dengan sopir','Mobil'],['pajero','Pajero Sport','SUV, dengan sopir','Mobil'],['premio','Hiace Premio','14 kursi, dengan sopir','Hiace'],['commuter','Hiace Commuter','14 kursi, dengan sopir','Hiace'],['elf','Elf NLR','19 kursi, dengan sopir','Elf dan bus'],['bus','Bus pariwisata','Medium bus dan big bus','Elf dan bus'],['pengantin','Mobil pengantin','Alphard dengan hiasan janur','Pengantin']];
+const A=[['alphard','Alphard / Vellfire','VIP, dengan sopir','Mobil'],['innova','Innova Reborn / Venturer','Mobil keluarga, dengan sopir','Mobil'],['fortuner','Fortuner VRZ','SUV, dengan sopir','Mobil'],['pajero','Pajero Sport','SUV, dengan sopir','Mobil'],['premio','Hiace Premio','14 kursi, dengan sopir','Hiace'],['commuter','Hiace Commuter','14 kursi, dengan sopir','Hiace']];
+const B=[['bus','Bus pariwisata','Medium bus dan big bus'],['elf','Elf NLR','19 kursi'],['pengantin','Mobil pengantin','Alphard dengan hiasan janur']];
 $('kisi').innerHTML=A.map(([f,n,k,j])=>`<article class="krt" data-j="${j}"><h3>${n}</h3><p>${k}</p><div class="g"><img src="${f}-potong.webp" alt="${n}" loading="lazy"></div><a class="btn" target="_blank" rel="noopener" href="${tanya(n)}">Tanya harga</a></article>`).join('');
-$('fm').innerHTML=A.map(a=>`<option>${a[1]}</option>`).join('')+'<option>Hiace Premio Luxury</option>';
-['Semua','Mobil','Hiace','Elf dan bus','Pengantin'].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$('saring').children].forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.krt').forEach(k=>k.hidden=i&&k.dataset.j!==s)};$('saring').append(b)});
+$('besarbesar').innerHTML=B.map(([f,n,k])=>`<a class="ft" target="_blank" rel="noopener" href="${tanya(n)}"><img src="foto-${f}.webp" alt="${n}" loading="lazy"><span><b>${n}</b>${k}</span></a>`).join('');
+$('fm').innerHTML=A.concat(B).map(a=>`<option>${a[1]}</option>`).join('')+'<option>Hiace Premio Luxury</option>';
 $('form').onsubmit=e=>{e.preventDefault();const t=$('ft').value?new Date($('ft').value+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'',j=$('fj').value.trim();open(link(`Halo Drajat Transport, saya mau sewa ${$('fm').value} untuk ${$('fo').value||1} orang${t?', tanggal '+t:''}${j?', tujuan '+j:''}. Berapa harganya?`),'_blank','noopener')};
 // panggung hero
-const H=[['alphard','ALPHARD',0,1,'#e2141b'],['premio','HIACE',4,1,'#e2141b'],['bus','BUS',7,1,'#fff'],['elf','ELF NLR',6,-1,'#fff'],['fortuner','FORTUNER',2,-1,'#e2141b']];let kini=-1,jam;
+const H=[['alphard','ALPHARD',0,-1,'#e2141b'],['premio','HIACE',4,1,'#e2141b'],['fortuner','FORTUNER',2,1,'#e2141b'],['pajero','PAJERO',3,1,'#e2141b'],['innova','INNOVA',1,1,'#fff']];let kini=-1,jam;
 function muat(){const b=$('besar'),s=b.firstChild;if(!s)return;b.style.fontSize='100px';const l=s.offsetWidth,p=$('mbl').parentNode.offsetHeight;b.style.fontSize=Math.min(innerWidth*.95/l*100,p*.78)+'px'}
 addEventListener('resize',muat);document.fonts.ready.then(muat);
 function tampil(i){if(i===kini)return;const[f,k,o,d,w]=H[i];kini=i;const s=document.createElement('span');s.textContent=k;$('besar').replaceChildren(s);$('besar').style.color=w;muat();
  const im=new Image();im.src=f+'-potong.webp';im.alt=A[o][1];$('mbl').replaceChildren(im);$('fm').selectedIndex=o;
  if(!tenang){s.animate([{opacity:0,letterSpacing:'.04em'},{opacity:1,letterSpacing:'-.055em'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});im.animate([{opacity:0,transform:`translateX(${-14*d}%)`},{opacity:1,transform:'none'}],{duration:750,easing:'cubic-bezier(.16,.84,.3,1)'})}
  [...$('pilihan').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
-H.forEach(([f,,o],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<img src="${f}-potong.webp" alt="">${A[o][1].split(' /')[0].replace(' VRZ','').replace(' pariwisata','')}`;b.onclick=()=>{clearInterval(jam);tampil(i)};$('pilihan').append(b)});
+H.forEach(([f,,o],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<img src="${f}-potong.webp" alt="">${A[o][1].split(' /')[0].replace(' VRZ','').replace(' Sport','').replace(' Reborn','')}`;b.onclick=()=>{clearInterval(jam);tampil(i)};$('pilihan').append(b)});
 tampil(0);if(!tenang)jam=setInterval(()=>{if(scrollY<300&&!document.activeElement.closest('form'))tampil((kini+1)%H.length)},5000);
 const kp=()=>$('kepala').classList.toggle('isi',scrollY>30);addEventListener('scroll',kp,{passive:true});kp();
 </script></body></html>
