@@ -1,172 +1,181 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Drajat Transport, sewa mobil dan bus di Jogja</title>
-<meta name="description" content="Sewa Innova, Fortuner, Alphard, Hiace, Elf, sampai bus pariwisata di Jogja, lengkap dengan sopir. Buka 24 jam.">
-<meta property="og:title" content="Drajat Transport, sewa mobil dan bus di Jogja">
+<meta name="description" content="Sewa Innova, Alphard, Hiace, Elf, sampai bus pariwisata di Jogja, lengkap dengan sopir. Buka 24 jam.">
+<meta property="og:title" content="Ajak siapa aja? Drajat Transport Jogja">
 <meta property="og:description" content="Dari Innova sampai bus pariwisata, lengkap dengan sopir. Buka 24 jam.">
 <meta property="og:image" content="https://danielpratama23.github.io/jasa-sysadmin/contoh/drajat-transport/preview.jpg">
 <style>
 @font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--merah:#c9151b;--kuning:#ffd21f;--aspal:#24272b;--abu:#5c6269;--garis:#dfe2e5;--kabin:#25100a;--lampu:#ffb35c}
+:root{--aspal:#2b2d31;--rambu:#00694b;--kuning:#ffd21f;--merah:#d5161c;--langit:#8fd3f0}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:400 17px/1.55 Overpass,Arial,sans-serif;color:var(--aspal);background:#fff;padding-bottom:76px}
-img{display:block;width:100%}
-a{color:inherit}
-h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(32px,5.2vw,56px)}
-.w{max-width:1200px;margin:auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:4px 24px 0;border-radius:6px;font-weight:700;text-decoration:none;background:var(--merah);color:#fff}
-.btn:hover{background:#a90f14}
-:focus-visible{outline:3px solid #1469d6;outline-offset:3px}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.5 Overpass,Arial,sans-serif;color:var(--aspal);background:var(--aspal);overflow-x:hidden}
+img{display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #111}
+h1,h2{font-weight:900;letter-spacing:-.045em;line-height:.9;text-wrap:balance}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:5px 26px 0;border-radius:10px;background:var(--merah);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 5px 0 #8d0b10;transition:transform .08s,box-shadow .08s}
+.wa:active{transform:translateY(5px);box-shadow:0 0 0 #8d0b10}
 
-header{position:absolute;z-index:3;left:0;right:0;top:0;color:#fff}
-header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
-.nama{font-weight:900;font-size:21px;letter-spacing:-.02em;text-decoration:none;line-height:1}
-nav{display:none;gap:30px;font-weight:600}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* jalan */
+.jalan{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:var(--langit);transition:background .7s;display:flex;flex-direction:column;--arah:1}
+.merek{position:absolute;z-index:6;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.judul{position:relative;z-index:3;padding:62px 20px 0}
+h1{font-size:clamp(62px,19vw,190px)}
+.latar{position:absolute;left:0;right:0;bottom:calc(var(--papan) + 84px);height:46%;z-index:1}
+.latar svg{position:absolute;bottom:0;left:0;height:100%;width:3600px;overflow:visible}
+.gunung{animation:geser 90s linear infinite}.sawah{animation:geser 34s linear infinite}
+.jalan[data-arah=kiri] .gunung,.jalan[data-arah=kiri] .sawah,.jalan[data-arah=kiri] .marka{animation-direction:reverse}
+@keyframes geser{to{transform:translateX(-1200px)}}
+.jalan{--papan:276px}
+.aspal{position:absolute;left:0;right:0;bottom:var(--papan);height:88px;background:var(--aspal);z-index:2;border-top:7px solid #e9e6dc;overflow:hidden}
+.marka{position:absolute;left:0;top:40px;width:calc(100% + 280px);height:9px;background:repeating-linear-gradient(90deg,var(--kuning) 0 84px,transparent 84px 140px);animation:marka .55s linear infinite}
+@keyframes marka{to{transform:translateX(-140px)}}
+.mobil{position:absolute;z-index:4;left:50%;bottom:calc(var(--papan) + 26px);width:0;height:0}
+.unit{position:absolute;bottom:0;left:0;padding:0;transform:translateX(-50%);transform-origin:50% 100%}
+.unit img{width:auto;height:var(--t);max-width:none;animation:jalan .42s ease-in-out infinite alternate;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.unit:before{content:"";position:absolute;left:5%;right:5%;bottom:-9px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);z-index:-1}
+@keyframes jalan{from{transform:translateY(0) rotate(0)}to{transform:translateY(-2.5px) rotate(.22deg)}}
+.tin{position:absolute;z-index:6;font-weight:900;font-size:44px;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:9px #111;paint-order:stroke fill;pointer-events:none;white-space:nowrap}
+.papan{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--papan);background:var(--aspal);color:#fff;padding:2px 0 calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
+.ajak{display:flex;gap:9px;overflow-x:auto;padding:6px 20px 8px;scrollbar-width:none}
+.ajak::-webkit-scrollbar{display:none}
+.ajak button{flex:none;min-height:50px;padding:5px 17px 0;border-radius:25px;background:#fff;color:#1b1c1f;font-weight:800;font-size:18px;transition:background .15s,transform .15s}
+.ajak button:active{transform:scale(.93)}
+.ajak button[aria-pressed=true]{background:var(--kuning)}
+.hasil{padding:0 20px;min-height:92px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.hasil output{font-weight:900;font-size:78px;letter-spacing:-.06em;line-height:1;color:var(--kuning);font-variant-numeric:tabular-nums;padding-top:12px}
+.hasil b{display:block;font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1.15}
+.hasil span{display:block;line-height:1.35;color:#d9dbdf}
+.papan .wa{margin:0 20px 6px}
+.terbang{position:fixed;z-index:20;pointer-events:none;background:var(--kuning);color:#1b1c1f;font-weight:800;font-size:18px;padding:12px 17px 8px;border-radius:25px}
 
-.hero{position:relative;color:#fff;background:var(--aspal);overflow:hidden}
-.hero img{height:min(480px,49svh);object-fit:cover;object-position:34% 60%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.6) 0,rgba(20,24,28,0) 130px)}
-.hero .w{position:relative;z-index:2;width:100%;padding-top:28px;padding-bottom:36px}
-h1{font-size:clamp(42px,8.2vw,92px);max-width:11ch}
-.hero p{max-width:34ch;margin:14px 0 22px;font-size:18px}
+/* pintu */
+.pintu{position:relative;background:#1c0b06;color:#ffe9d4;overflow:hidden}
+.pintu .kabin{width:100%;height:min(78svh,760px);object-fit:cover;object-position:50% 40%}
+.daun{position:absolute;inset:0;height:min(78svh,760px);width:100%;overflow:hidden;transition:transform 1.15s cubic-bezier(.7,.02,.2,1);background:#e8e8e6}
+.daun img{width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.pintu.buka .daun{transform:translateX(-101%)}
+.gagang{position:absolute;z-index:3;left:20px;top:calc(min(78svh,760px) - 104px);min-height:64px;padding:6px 26px 0;border-radius:10px;background:var(--kuning);color:#1b1c1f;font-weight:900;font-size:22px;box-shadow:0 5px 0 #b38e00}
+.gagang:active{transform:translateY(5px);box-shadow:none}
+.pintu.buka .gagang{opacity:0;pointer-events:none;transition:opacity .2s}
+.isi{padding:34px 20px 62px;display:grid;gap:18px}
+.isi h2{font-size:clamp(46px,9vw,112px);color:#ffa94f}
+.isi p{max-width:38ch;font-size:19px}
 
-.pilih{background:var(--kuning);padding:56px 0 60px}
-.pilih .w{display:grid;gap:26px}
-.jumlah{display:flex;align-items:baseline;gap:12px;margin-top:20px;font-weight:700;font-size:22px}
-.jumlah output{font-weight:900;font-size:112px;line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin-top:6px}
-input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 38px) 0 50%/100% 3px no-repeat,var(--aspal)}
-input[type=range]::-moz-range-track{height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 38px) 0 50%/100% 3px no-repeat,var(--aspal)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:44px;margin-top:-16px;border-radius:6px;background:var(--merah);border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
-input[type=range]::-moz-range-thumb{width:28px;height:38px;border-radius:6px;background:var(--merah);border:3px solid #fff}
-.layar{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--aspal);border-radius:6px}
-.layar img{position:absolute;inset:0;height:100%;object-fit:cover}
-.layar img.masuk{animation:masuk .55s cubic-bezier(.16,.8,.24,1)}
-@keyframes masuk{from{transform:translateX(100%)}}
-.opsi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.opsi button{font:700 16px/1 Overpass,Arial;min-height:46px;padding:4px 15px 0;border-radius:6px;border:2px solid var(--aspal);background:none;color:var(--aspal);cursor:pointer}
-.opsi button[aria-pressed=true]{background:var(--aspal);color:#fff}
-.isian{display:grid;gap:14px;margin-top:20px}
-.isian label{font-weight:700;font-size:16px;display:block}
-.isian input{display:block;width:100%;min-height:52px;margin-top:4px;border:2px solid var(--aspal);border-radius:6px;background:#fff;font:500 17px Overpass,Arial;padding:4px 14px 0;color:var(--aspal)}
-.isian .btn{width:100%}
+/* konvoi */
+.konvoi{background:#cfe9d2;padding:66px 0 0}
+.konvoi h2{font-size:clamp(46px,9vw,112px);padding:0 20px}
+.lajur{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 20px 0;margin-top:8px;scrollbar-width:none;background:linear-gradient(transparent calc(100% - 92px),#e9e6dc calc(100% - 92px) calc(100% - 86px),var(--aspal) calc(100% - 86px));cursor:grab}
+.lajur::-webkit-scrollbar{display:none}.lajur.tarik{cursor:grabbing;scroll-snap-type:none}
+.lajur>a{flex:none;scroll-snap-align:center;text-decoration:none;color:#fff;padding:0 22px 38px;display:flex;flex-direction:column;align-items:center;-webkit-user-drag:none;user-select:none}
+.lajur img{height:var(--t);width:auto;pointer-events:none;filter:drop-shadow(0 9px 5px rgba(0,0,0,.35))}
+.rambu{position:relative;background:var(--rambu);border:4px solid #fff;outline:5px solid var(--rambu);border-radius:9px;padding:13px 20px 8px;font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.015em;margin-bottom:58px;text-align:left}
+.rambu small{display:block;font-size:17px;font-weight:600;letter-spacing:0}
+.rambu:before,.rambu:after{content:"";position:absolute;top:calc(100% + 9px);width:8px;height:54px;background:#858b8f}
+.rambu:before{left:22%}.rambu:after{right:22%}
+.lajur a:hover .rambu{background:#00805b}
 
-.armada{padding:72px 0 40px}
-.armada .atas{display:grid;gap:10px;margin-bottom:30px}
-.armada .atas p{color:var(--abu);max-width:46ch}
-.unit{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}.unit .l{grid-column:1/-1}.unit a:not(.l) b{font-size:19px}
-.unit a{text-decoration:none;display:block}
-.unit .f{overflow:hidden;border-radius:6px;background:var(--garis)}
-.unit img{aspect-ratio:3/2;object-fit:cover}
-.unit b{display:flex;justify-content:space-between;gap:14px;font-weight:800;font-size:23px;letter-spacing:-.015em;line-height:1.2;margin-top:13px}
-.unit b i{font-style:normal;font-weight:600;font-size:17px;letter-spacing:0;color:var(--abu);white-space:nowrap;padding-top:4px}
-.unit u{color:var(--merah);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+/* kata orang */
+.kata{background:var(--kuning);padding:70px 20px 74px}
+.kata h2{font-size:clamp(46px,9vw,112px)}
+.kata div{display:grid;gap:18px;margin-top:34px}
+blockquote{background:#fff;border-radius:18px 18px 18px 3px;padding:22px 22px 17px;font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.25;letter-spacing:-.015em;width:fit-content;max-width:23ch}
+blockquote:nth-child(2){margin-left:auto;border-radius:18px 18px 3px 18px}
+.kata p{margin-top:26px;font-weight:700}.kata a{color:inherit}
 
-.lux{background:var(--kabin);color:#fbe9da;margin-top:44px}
-.lux .foto{position:relative}
-.lux .foto img{aspect-ratio:4/3;object-fit:cover}
-.lux .t{padding:34px 20px 58px}
-.lux h2{color:var(--lampu)}
-.lux p{margin:14px 0 24px;max-width:40ch}
-.lux .kursi{width:62%;margin:-70px 0 26px auto;position:relative;border:5px solid var(--kabin);border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+.garasi{background:var(--aspal);color:#fff;padding:66px 20px 60px;display:grid;gap:30px;justify-items:start}
+.garasi .rambu{margin:5px;font-size:clamp(30px,6vw,62px);font-weight:900;letter-spacing:-.035em;padding:24px 26px 16px;text-decoration:none;color:#fff;display:block}
+.garasi .rambu:before,.garasi .rambu:after{display:none}
+.garasi .rambu small{font-size:18px;margin-top:10px;max-width:34ch;line-height:1.4}
 
-.nikah{padding:76px 0}
-.nikah .w{display:grid;gap:24px;align-items:center}
-.nikah img{border-radius:6px}
-.nikah p{margin:12px 0 22px;max-width:42ch}
-
-.ulas{border-top:1px solid var(--garis);padding:64px 0}
-.ulas .w{display:grid;gap:34px}
-.nilai{font-weight:900;font-size:108px;line-height:.86;letter-spacing:-.06em;color:var(--merah)}
-blockquote{font-size:clamp(23px,3vw,32px);font-weight:600;line-height:1.28;letter-spacing:-.015em}
-blockquote+blockquote{margin-top:26px}
-
-footer{background:var(--aspal);color:#fff;padding:58px 0 46px}
-footer .w{display:grid;gap:28px}
-footer p{max-width:38ch;color:#d5d9dd}
-footer .aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.grs{border:2px solid #fff;background:none}.grs:hover{background:#fff;color:var(--aspal)}
-.tempel{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--garis)}
-.tempel .btn{width:100%}
-
-@media(min-width:860px){
- body{padding-bottom:0}.tempel{display:none}nav{display:flex}
- .w{padding:0 40px}
- .hero{min-height:min(860px,92vh);display:flex;align-items:center}.hero img{position:absolute;inset:0;height:100%;object-position:50% 45%}
- .hero:after{background:linear-gradient(180deg,rgba(20,24,28,.6) 0,rgba(20,24,28,0) 24%),linear-gradient(270deg,rgba(16,18,20,.82) 0,rgba(16,18,20,.55) 34%,rgba(16,18,20,0) 62%)}
- .hero .w{display:grid;justify-items:end}
- .hero .teks{width:min(520px,46%)}h1{font-size:clamp(52px,5.6vw,80px)}
- .pilih{padding:88px 0}.pilih .w{grid-template-columns:5fr 7fr;gap:56px;align-items:center}.pilih .w{row-gap:0}.kanan{grid-column:2;grid-row:1/3}.isian{grid-template-columns:1fr 1fr}.isian .btn{grid-column:1/-1}
- .jumlah output{font-size:150px}
- .armada{padding:104px 0 60px}.armada .atas{grid-template-columns:7fr 5fr;align-items:end;gap:40px;margin-bottom:44px}
- .unit{grid-template-columns:repeat(12,1fr);gap:48px 24px}
- .unit a{grid-column:span 3}.unit a.l{grid-column:span 6}.unit a.l img{aspect-ratio:16/10}
- .lux{display:grid;grid-template-columns:7fr 5fr}.lux .foto img{height:100%;aspect-ratio:auto;min-height:640px}
- .lux .t{padding:70px 60px 70px 0;align-self:center}.lux .kursi{margin:0 0 34px -120px;width:58%}
- .nikah{padding:120px 0}.nikah .w{grid-template-columns:4fr 7fr;gap:60px}.nikah img{order:2}
- .ulas .w{grid-template-columns:4fr 8fr;gap:60px}.ulas{padding:96px 0}
- footer .w{grid-template-columns:1fr 1fr;align-items:end}footer .aksi{justify-content:flex-end}
+@media(min-width:900px){
+ .merek{left:40px;right:40px;top:26px;font-size:21px}.judul{padding:74px 40px 0}
+ h1{font-size:min(10.4vw,21svh)}.jalan{--papan:190px}
+ .papan{display:grid;grid-template-columns:1fr auto;column-gap:40px;padding:8px 40px 26px}.ajak{grid-column:1/-1;padding:6px 0;flex-wrap:wrap}
+ .hasil{padding:0}.papan .wa{margin:0;align-self:center}
+ .mobil{left:64%}
+ .pintu .kabin,.daun{height:88svh}.gagang{left:40px;top:calc(88svh - 130px);font-size:28px;min-height:76px}
+ .isi{grid-template-columns:7fr 5fr;align-items:end;padding:56px 40px 84px}
+ .konvoi{padding-top:92px}.konvoi h2{padding:0 40px}.lajur{padding:40px 40px 0}.lajur>a{padding:0 44px 38px}
+ .kata{padding:96px 40px}.kata div{grid-template-columns:1fr 1fr;align-items:start}.kata blockquote:nth-child(2){margin:70px 0 0}
+ .garasi{padding:90px 40px;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
 }
-@media(prefers-reduced-motion:reduce){.layar img.masuk{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.gunung,.sawah,.marka,.unit img{animation:none}.daun{transition:none}html{scroll-behavior:auto}}
 </style></head><body>
-<header><div class="w"><a class="nama" href="#">Drajat Transport</a>
-<nav><a href="#pilih">Pilih mobil</a><a href="#armada">Armada</a><a href="#lokasi">Lokasi</a></nav></div></header>
 
-<section class="hero"><img src="pantai.webp" alt="Innova hitam Drajat Transport di jalan menuju pantai" width="1305" height="584" fetchpriority="high">
-<div class="w"><div class="teks"><h1>Jogja lebih enak disopiri.</h1>
-<p>Sewa mobil, Hiace, Elf, sampai bus pariwisata, lengkap dengan sopir. Buka 24 jam.</p>
-<a class="btn" href="#pilih">Cari mobil yang pas</a></div></div></section>
+<section class="jalan" id="jalan" data-arah="kanan">
+<div class="merek"><span>Drajat Transport</span><span>Jogja, 24 jam</span></div>
+<div class="judul"><h1>Ajak<br>siapa aja?</h1></div>
+<div class="latar" aria-hidden="true">
+<svg class="gunung" viewBox="0 0 3600 400" preserveAspectRatio="xMinYMax slice"><defs><g id="g"><path d="M0 400V300C120 286 190 268 270 226 350 184 408 128 450 84l18 9 16-11 20 13C548 146 612 206 700 246s190 44 290 58 150 6 210-4V400Z" fill="#0d4a52" fill-opacity=".34"/><g fill="#fff" fill-opacity=".8"><circle cx="486" cy="62" r="13"/><circle cx="506" cy="46" r="19"/><circle cx="534" cy="36" r="24"/><circle cx="566" cy="34" r="17"/></g></g></defs><use href="#g"/><use href="#g" x="1200"/><use href="#g" x="2400"/></svg>
+<svg class="sawah" viewBox="0 0 3600 400" preserveAspectRatio="xMinYMax slice"><defs><g id="s"><path d="M0 400V346c160-26 300-12 460-4s250-30 400-22 240 34 340 26V400Z" fill="#0c5a3c"/><path d="M0 400v-22c200-18 420 4 640-4s380-14 560 4v22Z" fill="#083f2b"/>
+<g fill="#083f2b"><path d="M150 372v-26h-16l30-20 14-18h44l14 18 30 20h-16v26ZM842 376v-24h-18l34-20 16-20h50l16 20 34 20h-18v24Z"/><path id="k" d="M380 376c4-40 2-66 12-104l5 1c-7 38-5 64-6 103ZM394 274c-18-16-40-14-50 6 16-8 30-8 44-2-20 2-32 14-32 32 10-16 22-24 38-28 2 14 8 24 20 30-4-14-6-22-8-30 14 2 24 10 30 24 4-20-8-32-26-34 12-4 24-2 36 6-6-20-30-26-52-4Z"/><use href="#k" x="272" y="6"/><use href="#k" x="318" y="14"/><use href="#k" x="700" y="2"/></g></g></defs><use href="#s"/><use href="#s" x="1200"/><use href="#s" x="2400"/></svg></div>
+<div class="aspal"><div class="marka"></div></div>
+<div class="mobil" id="mobil"></div>
+<div class="papan"><div class="ajak" id="ajak" role="group" aria-label="Siapa yang ikut"></div>
+<div class="hasil" aria-live="polite"><output id="n">1</output><div><b id="nama"></b><span id="kata"></span></div></div>
+<a class="wa" id="gas" target="_blank" rel="noopener" href="#">Gas, tanya harganya</a></div>
+</section>
 
-<section class="pilih" id="pilih"><div class="w">
-<div><h2 id="tanya">Berangkat berapa orang?</h2>
-<div class="jumlah"><output id="n" for="r">4</output><span>orang</span></div>
-<input type="range" id="r" min="1" max="50" value="4" aria-labelledby="tanya"></div>
-<div class="kanan"><div class="layar" id="layar"><img src="alphard.webp" alt="Alphard"></div><div class="opsi" id="opsi"></div></div>
-<div class="isian"><label>Tanggal<input type="date" id="tgl"></label><label>Tujuan<input type="text" id="tuj" placeholder="Borobudur, Gunungkidul"></label>
-<a class="btn" id="kirim" target="_blank" rel="noopener" href="#">Tanya harga di WhatsApp</a></div>
-</div></section>
+<section class="pintu" id="pintu"><img class="kabin" src="luxury.webp" alt="Kabin Hiace Premio Luxury dengan lampu plafon oranye dan layar karaoke">
+<div class="daun"><img src="premio.webp" alt="Hiace Premio putih dari luar"></div>
+<button class="gagang" id="gagang" type="button">Buka pintunya</button>
+<div class="isi"><h2>Karaokean sampai Dieng</h2><div><p style="margin-bottom:24px">Hiace Premio Luxury: 5 captain seat, satu sofa, dan layar karaoke. Sopirnya sudah biasa dengar suara fals.</p>
+<a class="wa" data-m="Hiace Premio Luxury" href="#">Tanya jadwal Luxury</a></div></div></section>
 
-<section class="armada" id="armada"><div class="w">
-<div class="atas"><h2>Mobil yang kami jalankan</h2><p>Tekan salah satu untuk tanya harga dan jadwal kosong.</p></div>
-<div class="unit" id="unit"></div></div></section>
+<section class="konvoi"><h2>Pasukan kami</h2><div class="lajur" id="lajur"></div></section>
 
-<section class="lux"><div class="foto"><img src="luxury.webp" loading="lazy" alt="Kabin Hiace Premio Luxury dengan lampu plafon dan layar karaoke"></div>
-<div class="t"><img class="kursi" src="kursi.webp" loading="lazy" alt="Kursi captain seat kulit di Hiace Premio Luxury"><h2>Hiace Premio Luxury</h2>
-<p>5 captain seat, sofa, dan karaoke di dalam mobil. Cocok buat keluarga atau tamu kantor yang mau perjalanannya ikut jadi acara.</p>
-<a class="btn wa" data-m="Hiace Premio Luxury" href="#">Tanya jadwal Luxury</a></div></section>
+<section class="kata"><h2>Kata yang sudah naik</h2><div><blockquote>Supirnya Mas Ahmad ramah dan yang pasti sangat menguasai medan.</blockquote><blockquote>Pelayanan bagus dg armada yg bersih</blockquote></div>
+<p>Nilai 5,0 dari <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">21 ulasan di Google Maps</a></p></section>
 
-<section class="nikah"><div class="w"><img src="pengantin.webp" loading="lazy" alt="Alphard putih dengan hiasan janur untuk pengantin">
-<div><h2>Mobil pengantin, lengkap dengan janurnya</h2><p>Kabari tanggal akad dan alamatnya, kami cek mobil yang kosong di hari itu.</p>
-<a class="btn wa" data-m="mobil pengantin" href="#">Tanya mobil pengantin</a></div></div></section>
-
-<section class="ulas"><div class="w"><div><div class="nilai">5,0</div><p>dari 21 ulasan di Google Maps</p></div>
-<div><blockquote>“Supirnya Mas Ahmad ramah dan yang pasti sangat menguasai medan.”</blockquote><blockquote>“Pelayanan bagus dg armada yg bersih”</blockquote></div></div></section>
-
-<footer id="lokasi"><div class="w"><div><h2>Garasi kami di Maguwoharjo</h2><p style="margin-top:14px">Jl. Kantil No.1a, Krodan, Maguwoharjo, Depok, Sleman, Yogyakarta 55282. Buka 24 jam.</p></div>
-<div class="aksi"><a class="btn wa" data-m="" href="#">WhatsApp 0812-2582-2131</a><a class="btn grs" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">Buka di Google Maps</a></div></div></footer>
-<div class="tempel"><a class="btn wa" data-m="" href="#">Chat WhatsApp</a></div>
+<footer class="garasi"><a class="rambu" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">Maguwoharjo ↗<small>Jl. Kantil No.1a, Krodan, Depok, Sleman. Garasi buka 24 jam.</small></a>
+<a class="wa" data-m="" href="#">WhatsApp 0812-2582-2131</a></footer>
 
 <script>
-const WA='6281225822131';
-const M=[ // nama, foto, kapasitas, keterangan, posisi foto
-['Innova Reborn','pantai',6,'','36% 60%'],['Fortuner VRZ','fortuner',6,'','38% 50%'],['Pajero Sport','pajero',6,'','45% 50%'],['Alphard / Vellfire','alphard',6,'','55% 50%'],
-['Hiace Commuter','commuter',14,'14 kursi','30% 50%'],['Hiace Premio','premio',14,'14 kursi','60% 50%'],['Elf NLR','elf',19,'19 kursi','40% 50%'],['Bus pariwisata','bus',50,'Medium dan big bus','50% 60%']];
+const WA='6281225822131',$=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const link=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const $=i=>document.getElementById(i);
-document.querySelectorAll('.wa').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=link(a.dataset.m?`Halo Drajat Transport, saya mau tanya harga dan jadwal ${a.dataset.m}.`:'Halo Drajat Transport, saya mau tanya sewa mobil.')});
-$('unit').innerHTML=[6,7,4,5,0,1,2,3].map((i,k)=>{const m=M[i];return `<a class="${k<4?'l':''}" target="_blank" rel="noopener" href="${link(`Halo Drajat Transport, saya mau tanya harga dan jadwal ${m[0]}.`)}"><div class="f"><img loading="lazy" src="${m[1]}.webp" alt="${m[0]}" style="object-position:${m[4]}"></div><b>${m[0]}<i>${m[3]}</i></b><u>Tanya harga</u></a>`}).join('');
-let kini=null,pilihan=null;
-function pesan(){const t=$('tgl').value?new Date($('tgl').value+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'',d=$('tuj').value.trim();
- $('kirim').href=link(`Halo Drajat Transport, saya mau sewa ${kini[0]} untuk ${$('r').value} orang${t?', tanggal '+t:''}${d?', tujuan '+d:''}. Berapa harganya?`)}
-function tampil(m){if(m!==kini){const im=new Image();im.src=m[1]+'.webp';im.alt=m[0];im.style.objectPosition=m[4];if(kini)im.className='masuk';const L=$('layar');while(L.children.length>1)L.firstChild.remove();L.append(im);kini=m}
- [...$('opsi').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===m[0]));pesan()}
-function geser(){const n=+$('r').value;$('n').value=n;const c=Math.min(...M.filter(m=>m[2]>=n).map(m=>m[2])),o=M.filter(m=>m[2]===c);
- if(pilihan!==c){pilihan=c;$('opsi').innerHTML='';o.forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];b.onclick=()=>tampil(m);$('opsi').append(b)});tampil(o[o.length-1])}else pesan()}
-$('r').oninput=geser;$('tgl').oninput=$('tuj').oninput=pesan;geser();
-M.forEach(m=>{new Image().src=m[1]+'.webp'});
+document.querySelectorAll('.wa[data-m]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=link(a.dataset.m?`Halo Drajat Transport, saya mau tanya harga dan jadwal ${a.dataset.m}.`:'Halo Drajat Transport, saya mau tanya sewa mobil.')});
+// arah hadap, tinggi relatif, warna langit
+const M={innova:['Innova Reborn','kiri',.86,'#8fd3f0'],alphard:['Alphard','kanan',.88,'#ffb765'],pengantin:['Mobil pengantin','kiri',.9,'#ffb9cb'],premio:['Hiace Premio','kanan',1,'#ffd95c'],elf:['Elf NLR','kiri',1.16,'#a9e6b8'],bus:['Bus pariwisata','kanan',1.14,'#7fd6e0',2.25],commuter:['Hiace Commuter','kiri',1.02,'#8fd3f0']};
+const ORANG=[['Pacar',1],['Bapak Ibu',2],['Anak-anak',3],['Mertua',2],['Penghulu',1],['Geng kos',7],['Teman sekantor',15],['Satu RT',30]];
+const ikut=new Set;let kini='';
+function pilih(n){
+ if(ikut.has('Penghulu')&&n<=6)return['pengantin','Wah, selamat ya. Janurnya biar kami yang pasang.'];
+ if(ikut.has('Mertua')&&n<=6)return['alphard','Ada mertua, jangan malu-maluin.'];
+ if(n===1)return['innova','Sendirian? Nggak apa-apa, sopirnya enak diajak ngobrol.'];
+ if(n<=6)return['innova',ikut.has('Pacar')&&n===2?'Berdua saja. Sopirnya pura-pura nggak lihat.':'Cukup, oleh-oleh juga masih masuk.'];
+ if(n<=14)return['premio','14 kursi. Rebutan dekat jendela dimulai.'];
+ if(n<=19)return['elf','19 kursi. Ungu, jadi nggak bakal salah naik.'];
+ return['bus',n>50?'Satu bus mungkin kurang. Kita bahas di WhatsApp.':'Segini sih naik bus. Coba pencet busnya.'];}
+const tinggi=()=>{const w=innerWidth,h=Math.max(640,Math.min(1000,innerHeight));return w<900?Math.min(w*.5,h*.27):Math.min(w*.25,h*.4)};
+const ukur=k=>Math.min(tinggi()*M[k][2],innerWidth*.97/(M[k][4]||1));
+function ganti(k){const m=M[k],a=$('mobil'),lama=a.querySelector('.unit:not(.pergi)'),ke=m[1]==='kanan'?1:-1;
+ const u=document.createElement('button');u.type='button';u.className='unit';u.setAttribute('aria-label',m[0]+', bunyikan klakson');u.style.setProperty('--t',ukur(k)+'px');u.innerHTML=`<img src="${k}-potong.webp" alt="">`;u.onclick=()=>klakson(u,k);a.append(u);
+ $('jalan').dataset.arah=m[1];$('jalan').style.background=m[3];
+ const L=innerWidth*1.15;
+ if(lama){const d=lama.dataset.ke;lama.classList.add('pergi');const x=tenang?null:lama.animate([{transform:'translateX(-50%)'},{transform:`translateX(calc(-50% + ${-18*d}px)) skewX(${3*d}deg)`,offset:.2},{transform:`translateX(calc(-50% + ${L*d}px)) skewX(${-4*d}deg)`}],{duration:620,easing:'ease-in',fill:'forwards'});x?x.onfinish=()=>lama.remove():lama.remove()}
+ u.dataset.ke=ke;
+ if(!tenang)u.animate([{transform:`translateX(calc(-50% - ${L*ke}px)) skewX(${-3*ke}deg)`},{transform:`translateX(calc(-50% + ${16*ke}px)) skewX(${3*ke}deg)`,offset:.78},{transform:'translateX(-50%)'}],{duration:lama?1050:900,delay:lama?260:0,easing:'cubic-bezier(.2,.75,.3,1)',fill:'backwards'})}
+function mentul(){const u=$('mobil').querySelector('.unit:not(.pergi)');if(u&&!tenang)u.animate([{transform:'translateX(-50%) scale(1)'},{transform:'translateX(-50%) scale(1.05,.9)'},{transform:'translateX(-50%) scale(.98,1.04)'},{transform:'translateX(-50%) scale(1)'}],{duration:380,easing:'ease-out'})}
+function hitung(){let n=1;ORANG.forEach(o=>{if(ikut.has(o[0]))n+=o[1]});const[k,t]=pilih(n);$('n').textContent=n;$('nama').textContent=M[k][0];$('kata').textContent=t;
+ const s=[...ikut].map(x=>x.toLowerCase());$('gas').href=link(`Halo Drajat Transport, saya mau sewa ${M[k][0]} untuk ${n} orang${s.length?' (ikut: '+s.join(', ')+')':''}. Berapa harganya?`);
+ if(k!==kini){kini=k;ganti(k);return true}}
+ORANG.forEach(([o])=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=!ikut.has(o);on?ikut.add(o):ikut.delete(o);b.setAttribute('aria-pressed',on);
+ if(on&&!tenang){const r=b.getBoundingClientRect(),c=$('mobil').getBoundingClientRect(),f=document.createElement('span');f.className='terbang';f.textContent=o;f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.append(f);const dx=c.left-r.left-r.width/2,dy=c.top-r.top-tinggi()*.5;
+  f.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*1.5}px) rotate(-9deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.25)`}],{duration:460,easing:'ease-in-out'}).onfinish=()=>{f.remove();if(!hitung())mentul()}}
+ else if(!hitung())mentul()};$('ajak').append(b)});
+// klakson: bus pakai telolet
+let ac;function nada(f,t,d){[1,1.26].forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f*x;const q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=1900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.015);g.gain.setValueAtTime(.07,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);o.connect(q).connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}
+function klakson(u,k){try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();const t=ac.currentTime+.02;k==='bus'?[[523,.14],[659,.14],[784,.14],[659,.14],[880,.3],[784,.14],[523,.34]].reduce((s,[f,d])=>(nada(f,s,d),s+d+.03),t):(nada(400,t,.13),nada(400,t+.2,.24))}catch(e){}
+ mentul();const s=document.createElement('span');s.className='tin';s.textContent=k==='bus'?'telolet!':'tin tin!';$('mobil').append(s);const h=u.offsetHeight;s.style.cssText=`left:0;bottom:${h+4}px`;
+ s.animate([{transform:'translateX(-50%) scale(.3) rotate(-14deg)',opacity:0},{transform:'translateX(-50%) scale(1.12) rotate(-6deg)',opacity:1,offset:.25},{transform:'translateX(-50%) scale(1) rotate(-6deg)',opacity:1,offset:.75},{transform:'translateX(-50%) translateY(-20px) rotate(-6deg)',opacity:0}],{duration:1000}).onfinish=()=>s.remove()}
+hitung();addEventListener('resize',()=>{const u=$('mobil').querySelector('.unit:not(.pergi)');if(u)u.style.setProperty('--t',ukur(kini)+'px')});
+Object.keys(M).forEach(k=>{new Image().src=k+'-potong.webp'});
+$('gagang').onclick=()=>$('pintu').classList.add('buka');
+$('lajur').innerHTML=[['bus','Medium dan big bus'],['elf','19 kursi'],['commuter','14 kursi'],['premio','14 kursi'],['alphard','Juga ada Vellfire'],['innova','Reborn dan Venturer'],['pengantin','Lengkap dengan janur']].map(([k,t])=>`<a target="_blank" rel="noopener" draggable="false" href="${link(`Halo Drajat Transport, saya mau tanya harga dan jadwal ${M[k][0]}.`)}"><span class="rambu">${M[k][0]}<small>${t}</small></span><img loading="lazy" alt="" src="${k}-potong.webp" style="--t:${Math.round((innerWidth<900?150:250)*M[k][2])}px"></a>`).join('')+`<a target="_blank" rel="noopener" href="${link('Halo Drajat Transport, saya mau tanya Fortuner atau Pajero Sport.')}"><span class="rambu" style="margin-bottom:62px">Fortuner VRZ<br>Pajero Sport<small>Ada juga, tanya saja</small></span></a>`;
+{const l=$('lajur');let x=null,s,g;l.onpointerdown=e=>{if(e.pointerType==='mouse'){x=e.clientX;s=l.scrollLeft;g=0}};addEventListener('pointermove',e=>{if(x!==null){g=Math.abs(e.clientX-x);if(g>5)l.classList.add('tarik');l.scrollLeft=s-(e.clientX-x)}});addEventListener('pointerup',()=>{x=null;l.classList.remove('tarik')});l.addEventListener('click',e=>{if(g>5)e.preventDefault()},true)}
 </script></body></html>
