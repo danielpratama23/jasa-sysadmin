@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Drajat Transport, sewa mobil dan bus di Jogja</title>
+<meta name="description" content="Sewa Innova, Fortuner, Alphard, Hiace, Elf, sampai bus pariwisata di Jogja, lengkap dengan sopir. Buka 24 jam.">
+<meta property="og:title" content="Drajat Transport, sewa mobil dan bus di Jogja">
+<meta property="og:description" content="Dari Innova sampai bus pariwisata, lengkap dengan sopir. Buka 24 jam.">
+<meta property="og:image" content="https://danielpratama23.github.io/jasa-sysadmin/contoh/drajat-transport/preview.jpg">
+<style>
+@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--merah:#c9151b;--kuning:#ffd21f;--aspal:#24272b;--abu:#5c6269;--garis:#dfe2e5;--kabin:#25100a;--lampu:#ffb35c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 17px/1.55 Overpass,Arial,sans-serif;color:var(--aspal);background:#fff;padding-bottom:76px}
+img{display:block;width:100%}
+a{color:inherit}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(32px,5.2vw,56px)}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:4px 24px 0;border-radius:6px;font-weight:700;text-decoration:none;background:var(--merah);color:#fff}
+.btn:hover{background:#a90f14}
+:focus-visible{outline:3px solid #1469d6;outline-offset:3px}
+
+header{position:absolute;z-index:3;left:0;right:0;top:0;color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.nama{font-weight:900;font-size:21px;letter-spacing:-.02em;text-decoration:none;line-height:1}
+nav{display:none;gap:30px;font-weight:600}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.hero{position:relative;color:#fff;background:var(--aspal);overflow:hidden}
+.hero img{height:min(480px,49svh);object-fit:cover;object-position:34% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.6) 0,rgba(20,24,28,0) 130px)}
+.hero .w{position:relative;z-index:2;width:100%;padding-top:28px;padding-bottom:36px}
+h1{font-size:clamp(42px,8.2vw,92px);max-width:11ch}
+.hero p{max-width:34ch;margin:14px 0 22px;font-size:18px}
+
+.pilih{background:var(--kuning);padding:56px 0 60px}
+.pilih .w{display:grid;gap:26px}
+.jumlah{display:flex;align-items:baseline;gap:12px;margin-top:20px;font-weight:700;font-size:22px}
+.jumlah output{font-weight:900;font-size:112px;line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin-top:6px}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 38px) 0 50%/100% 3px no-repeat,var(--aspal)}
+input[type=range]::-moz-range-track{height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 38px) 0 50%/100% 3px no-repeat,var(--aspal)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:44px;margin-top:-16px;border-radius:6px;background:var(--merah);border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:28px;height:38px;border-radius:6px;background:var(--merah);border:3px solid #fff}
+.layar{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--aspal);border-radius:6px}
+.layar img{position:absolute;inset:0;height:100%;object-fit:cover}
+.layar img.masuk{animation:masuk .55s cubic-bezier(.16,.8,.24,1)}
+@keyframes masuk{from{transform:translateX(100%)}}
+.opsi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.opsi button{font:700 16px/1 Overpass,Arial;min-height:46px;padding:4px 15px 0;border-radius:6px;border:2px solid var(--aspal);background:none;color:var(--aspal);cursor:pointer}
+.opsi button[aria-pressed=true]{background:var(--aspal);color:#fff}
+.isian{display:grid;gap:14px;margin-top:20px}
+.isian label{font-weight:700;font-size:16px;display:block}
+.isian input{display:block;width:100%;min-height:52px;margin-top:4px;border:2px solid var(--aspal);border-radius:6px;background:#fff;font:500 17px Overpass,Arial;padding:4px 14px 0;color:var(--aspal)}
+.isian .btn{width:100%}
+
+.armada{padding:72px 0 40px}
+.armada .atas{display:grid;gap:10px;margin-bottom:30px}
+.armada .atas p{color:var(--abu);max-width:46ch}
+.unit{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}.unit .l{grid-column:1/-1}.unit a:not(.l) b{font-size:19px}
+.unit a{text-decoration:none;display:block}
+.unit .f{overflow:hidden;border-radius:6px;background:var(--garis)}
+.unit img{aspect-ratio:3/2;object-fit:cover}
+.unit b{display:flex;justify-content:space-between;gap:14px;font-weight:800;font-size:23px;letter-spacing:-.015em;line-height:1.2;margin-top:13px}
+.unit b i{font-style:normal;font-weight:600;font-size:17px;letter-spacing:0;color:var(--abu);white-space:nowrap;padding-top:4px}
+.unit u{color:var(--merah);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.lux{background:var(--kabin);color:#fbe9da;margin-top:44px}
+.lux .foto{position:relative}
+.lux .foto img{aspect-ratio:4/3;object-fit:cover}
+.lux .t{padding:34px 20px 58px}
+.lux h2{color:var(--lampu)}
+.lux p{margin:14px 0 24px;max-width:40ch}
+.lux .kursi{width:62%;margin:-70px 0 26px auto;position:relative;border:5px solid var(--kabin);border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+
+.nikah{padding:76px 0}
+.nikah .w{display:grid;gap:24px;align-items:center}
+.nikah img{border-radius:6px}
+.nikah p{margin:12px 0 22px;max-width:42ch}
+
+.ulas{border-top:1px solid var(--garis);padding:64px 0}
+.ulas .w{display:grid;gap:34px}
+.nilai{font-weight:900;font-size:108px;line-height:.86;letter-spacing:-.06em;color:var(--merah)}
+blockquote{font-size:clamp(23px,3vw,32px);font-weight:600;line-height:1.28;letter-spacing:-.015em}
+blockquote+blockquote{margin-top:26px}
+
+footer{background:var(--aspal);color:#fff;padding:58px 0 46px}
+footer .w{display:grid;gap:28px}
+footer p{max-width:38ch;color:#d5d9dd}
+footer .aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grs{border:2px solid #fff;background:none}.grs:hover{background:#fff;color:var(--aspal)}
+.tempel{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--garis)}
+.tempel .btn{width:100%}
+
+@media(min-width:860px){
+ body{padding-bottom:0}.tempel{display:none}nav{display:flex}
+ .w{padding:0 40px}
+ .hero{min-height:min(860px,92vh);display:flex;align-items:center}.hero img{position:absolute;inset:0;height:100%;object-position:50% 45%}
+ .hero:after{background:linear-gradient(180deg,rgba(20,24,28,.6) 0,rgba(20,24,28,0) 24%),linear-gradient(270deg,rgba(16,18,20,.82) 0,rgba(16,18,20,.55) 34%,rgba(16,18,20,0) 62%)}
+ .hero .w{display:grid;justify-items:end}
+ .hero .teks{width:min(520px,46%)}h1{font-size:clamp(52px,5.6vw,80px)}
+ .pilih{padding:88px 0}.pilih .w{grid-template-columns:5fr 7fr;gap:56px;align-items:center}.pilih .w{row-gap:0}.kanan{grid-column:2;grid-row:1/3}.isian{grid-template-columns:1fr 1fr}.isian .btn{grid-column:1/-1}
+ .jumlah output{font-size:150px}
+ .armada{padding:104px 0 60px}.armada .atas{grid-template-columns:7fr 5fr;align-items:end;gap:40px;margin-bottom:44px}
+ .unit{grid-template-columns:repeat(12,1fr);gap:48px 24px}
+ .unit a{grid-column:span 3}.unit a.l{grid-column:span 6}.unit a.l img{aspect-ratio:16/10}
+ .lux{display:grid;grid-template-columns:7fr 5fr}.lux .foto img{height:100%;aspect-ratio:auto;min-height:640px}
+ .lux .t{padding:70px 60px 70px 0;align-self:center}.lux .kursi{margin:0 0 34px -120px;width:58%}
+ .nikah{padding:120px 0}.nikah .w{grid-template-columns:4fr 7fr;gap:60px}.nikah img{order:2}
+ .ulas .w{grid-template-columns:4fr 8fr;gap:60px}.ulas{padding:96px 0}
+ footer .w{grid-template-columns:1fr 1fr;align-items:end}footer .aksi{justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){.layar img.masuk{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><a class="nama" href="#">Drajat Transport</a>
+<nav><a href="#pilih">Pilih mobil</a><a href="#armada">Armada</a><a href="#lokasi">Lokasi</a></nav></div></header>
+
+<section class="hero"><img src="pantai.webp" alt="Innova hitam Drajat Transport di jalan menuju pantai" width="1305" height="584" fetchpriority="high">
+<div class="w"><div class="teks"><h1>Jogja lebih enak disopiri.</h1>
+<p>Sewa mobil, Hiace, Elf, sampai bus pariwisata, lengkap dengan sopir. Buka 24 jam.</p>
+<a class="btn" href="#pilih">Cari mobil yang pas</a></div></div></section>
+
+<section class="pilih" id="pilih"><div class="w">
+<div><h2 id="tanya">Berangkat berapa orang?</h2>
+<div class="jumlah"><output id="n" for="r">4</output><span>orang</span></div>
+<input type="range" id="r" min="1" max="50" value="4" aria-labelledby="tanya"></div>
+<div class="kanan"><div class="layar" id="layar"><img src="alphard.webp" alt="Alphard"></div><div class="opsi" id="opsi"></div></div>
+<div class="isian"><label>Tanggal<input type="date" id="tgl"></label><label>Tujuan<input type="text" id="tuj" placeholder="Borobudur, Gunungkidul"></label>
+<a class="btn" id="kirim" target="_blank" rel="noopener" href="#">Tanya harga di WhatsApp</a></div>
+</div></section>
+
+<section class="armada" id="armada"><div class="w">
+<div class="atas"><h2>Mobil yang kami jalankan</h2><p>Tekan salah satu untuk tanya harga dan jadwal kosong.</p></div>
+<div class="unit" id="unit"></div></div></section>
+
+<section class="lux"><div class="foto"><img src="luxury.webp" loading="lazy" alt="Kabin Hiace Premio Luxury dengan lampu plafon dan layar karaoke"></div>
+<div class="t"><img class="kursi" src="kursi.webp" loading="lazy" alt="Kursi captain seat kulit di Hiace Premio Luxury"><h2>Hiace Premio Luxury</h2>
+<p>5 captain seat, sofa, dan karaoke di dalam mobil. Cocok buat keluarga atau tamu kantor yang mau perjalanannya ikut jadi acara.</p>
+<a class="btn wa" data-m="Hiace Premio Luxury" href="#">Tanya jadwal Luxury</a></div></section>
+
+<section class="nikah"><div class="w"><img src="pengantin.webp" loading="lazy" alt="Alphard putih dengan hiasan janur untuk pengantin">
+<div><h2>Mobil pengantin, lengkap dengan janurnya</h2><p>Kabari tanggal akad dan alamatnya, kami cek mobil yang kosong di hari itu.</p>
+<a class="btn wa" data-m="mobil pengantin" href="#">Tanya mobil pengantin</a></div></div></section>
+
+<section class="ulas"><div class="w"><div><div class="nilai">5,0</div><p>dari 21 ulasan di Google Maps</p></div>
+<div><blockquote>“Supirnya Mas Ahmad ramah dan yang pasti sangat menguasai medan.”</blockquote><blockquote>“Pelayanan bagus dg armada yg bersih”</blockquote></div></div></section>
+
+<footer id="lokasi"><div class="w"><div><h2>Garasi kami di Maguwoharjo</h2><p style="margin-top:14px">Jl. Kantil No.1a, Krodan, Maguwoharjo, Depok, Sleman, Yogyakarta 55282. Buka 24 jam.</p></div>
+<div class="aksi"><a class="btn wa" data-m="" href="#">WhatsApp 0812-2582-2131</a><a class="btn grs" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sewa+Mobil+Jogja+Drajat+Transport">Buka di Google Maps</a></div></div></footer>
+<div class="tempel"><a class="btn wa" data-m="" href="#">Chat WhatsApp</a></div>
+
+<script>
+const WA='6281225822131';
+const M=[ // nama, foto, kapasitas, keterangan, posisi foto
+['Innova Reborn','pantai',6,'','36% 60%'],['Fortuner VRZ','fortuner',6,'','38% 50%'],['Pajero Sport','pajero',6,'','45% 50%'],['Alphard / Vellfire','alphard',6,'','55% 50%'],
+['Hiace Commuter','commuter',14,'14 kursi','30% 50%'],['Hiace Premio','premio',14,'14 kursi','60% 50%'],['Elf NLR','elf',19,'19 kursi','40% 50%'],['Bus pariwisata','bus',50,'Medium dan big bus','50% 60%']];
+const link=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const $=i=>document.getElementById(i);
+document.querySelectorAll('.wa').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=link(a.dataset.m?`Halo Drajat Transport, saya mau tanya harga dan jadwal ${a.dataset.m}.`:'Halo Drajat Transport, saya mau tanya sewa mobil.')});
+$('unit').innerHTML=[6,7,4,5,0,1,2,3].map((i,k)=>{const m=M[i];return `<a class="${k<4?'l':''}" target="_blank" rel="noopener" href="${link(`Halo Drajat Transport, saya mau tanya harga dan jadwal ${m[0]}.`)}"><div class="f"><img loading="lazy" src="${m[1]}.webp" alt="${m[0]}" style="object-position:${m[4]}"></div><b>${m[0]}<i>${m[3]}</i></b><u>Tanya harga</u></a>`}).join('');
+let kini=null,pilihan=null;
+function pesan(){const t=$('tgl').value?new Date($('tgl').value+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'',d=$('tuj').value.trim();
+ $('kirim').href=link(`Halo Drajat Transport, saya mau sewa ${kini[0]} untuk ${$('r').value} orang${t?', tanggal '+t:''}${d?', tujuan '+d:''}. Berapa harganya?`)}
+function tampil(m){if(m!==kini){const im=new Image();im.src=m[1]+'.webp';im.alt=m[0];im.style.objectPosition=m[4];if(kini)im.className='masuk';const L=$('layar');while(L.children.length>1)L.firstChild.remove();L.append(im);kini=m}
+ [...$('opsi').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===m[0]));pesan()}
+function geser(){const n=+$('r').value;$('n').value=n;const c=Math.min(...M.filter(m=>m[2]>=n).map(m=>m[2])),o=M.filter(m=>m[2]===c);
+ if(pilihan!==c){pilihan=c;$('opsi').innerHTML='';o.forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];b.onclick=()=>tampil(m);$('opsi').append(b)});tampil(o[o.length-1])}else pesan()}
+$('r').oninput=geser;$('tgl').oninput=$('tuj').oninput=pesan;geser();
+M.forEach(m=>{new Image().src=m[1]+'.webp'});
+</script></body></html>
